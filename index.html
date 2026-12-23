@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>WORLD WAR II</title>
 
-<!-- iOS / Mobile PWA Meta Tags -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="World War II">
 <meta name="theme-color" content="#0b0b0d">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23111114'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23d4af37' stroke-width='5'/%3E%3Ctext x='90' y='88' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23d4af37'%3EWW2%3C/text%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='Georgia,serif' font-size='18' letter-spacing='2' fill='%23eceae4'%3E1939%3C/text%3E%3C/svg%3E">
 
 <style>
   * {
@@ -40,7 +38,6 @@
     font-family: Georgia, "Times New Roman", serif;
     overflow: hidden;
   }
-
   .app {
     display: flex;
     flex-direction: column;
@@ -52,8 +49,6 @@
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--bg);
   }
-
-  /* ===== TOP HEADER BAR ===== */
   .top-header {
     height: 42px;
     background: #0d0d10;
@@ -83,8 +78,6 @@
     color: #fff;
     border-color: var(--gold);
   }
-
-  /* ===== MAP VIEWPORT ===== */
   .map-stage {
     position: relative;
     width: 100%;
@@ -132,8 +125,6 @@
     stroke: #ffffff !important;
     stroke-width: 2.2 !important;
   }
-
-  /* Top-Left Floating Country Action Pill */
   .country-pill {
     position: absolute;
     top: 10px;
@@ -181,8 +172,6 @@
   .pill-btn:active {
     background: #383842;
   }
-
-  /* Top-Right Map Utility Stack */
   .map-controls {
     position: absolute;
     top: 10px;
@@ -213,8 +202,6 @@
   .round-btn:active {
     transform: scale(0.94);
   }
-
-  /* Top-Right Skip Cutscene Pill */
   .skip-btn {
     position: absolute;
     top: 10px;
@@ -230,8 +217,6 @@
     display: none;
     z-index: 25;
   }
-
-  /* Bottom Map Cutscene Banner */
   .cutscene-banner {
     position: absolute;
     bottom: 10px;
@@ -251,8 +236,6 @@
     z-index: 20;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
   }
-
-  /* ===== SCROLLABLE NARRATIVE FEED ===== */
   .feed {
     flex: 1;
     overflow-y: auto;
@@ -322,7 +305,6 @@
     animation-delay: 0.4s;
     opacity: 0.5;
   }
-
   .ai-strike {
     background: rgba(165, 38, 38, 0.2);
     border-left: 3px solid #e74c3c;
@@ -331,8 +313,6 @@
     font-size: 14.5px;
     color: #f5b7b1;
   }
-
-  /* ===== BOTTOM COMMAND DOCK ===== */
   .dock {
     background: var(--surface);
     border-top: 1px solid var(--border);
@@ -364,7 +344,6 @@
     color: var(--text);
     font-weight: 500;
   }
-
   .choices-list {
     display: flex;
     flex-direction: column;
@@ -387,7 +366,6 @@
   .choice-card:active {
     background: var(--card-hover);
   }
-
   .input-bar {
     display: flex;
     align-items: center;
@@ -426,7 +404,6 @@
   .send-circle:active {
     background: var(--gold);
   }
-
   @keyframes pulse {
     0%, 100% {
       opacity: 0.3;
@@ -452,25 +429,21 @@
 <body>
 
 <div class="app">
-  <!-- TOP GOLD TITLE BAR -->
   <div class="top-header">
     <button class="header-icon" onclick="focusRegion('world')" title="World View">World</button>
     <div class="header-title">WORLD WAR II</div>
     <button class="header-icon" onclick="focusRegion('europe')" title="Europe View">Europe</button>
   </div>
 
-  <!-- INTERACTIVE GLOBAL VECTOR MAP -->
   <div class="map-stage">
-    <!-- Floating Country Pill (Top-Left) -->
     <div id="country-pill" class="country-pill">
       <div class="pill-top">
         <span id="pill-dot" class="pill-dot"></span>
-        <span id="pill-label">United Kingdom · Strength 65</span>
+        <span id="pill-label">France · Strength 60</span>
       </div>
       <div id="pill-btns" class="pill-btns"></div>
     </div>
 
-    <!-- Top-Right Map Utility Icons -->
     <div id="map-controls" class="map-controls">
       <div class="map-row-btns">
         <button class="round-btn" title="Save Game" onclick="saveGame()">💾</button>
@@ -483,10 +456,8 @@
       </div>
     </div>
 
-    <!-- Cutscene Skip Button -->
     <button id="skip-btn" class="skip-btn" onclick="skipCutscene()">Skip</button>
 
-    <!-- Full Global Map: Americas, Europe, Africa, Middle East, India & Pacific -->
     <svg id="world-svg" viewBox="0 0 1120 490">
       <defs>
         <marker id="red-arrow" viewBox="0 -5 10 10" refX="7" refY="0" markerWidth="6" markerHeight="6" orient="auto">
@@ -500,18 +471,15 @@
       </g>
     </svg>
 
-    <!-- Bottom Cutscene Pill -->
     <div id="cutscene-banner" class="cutscene-banner"></div>
   </div>
 
-  <!-- NARRATIVE GAME MASTER FEED -->
   <div id="feed" class="feed">
     <div class="gm-block">
       Your armies have crossed into Poland, launching a swift and modern offensive to reclaim lost territories and establish dominance in the East. As the leader of the Reich, you command the most powerful land force in Europe, but your actions risk bringing the British and French into a general conflict.
     </div>
   </div>
 
-  <!-- BOTTOM COMMAND DOCK -->
   <div id="dock" class="dock">
     <div id="dock-body" class="dock-body">
       <div class="stats-box">
@@ -532,259 +500,55 @@
 </div>
 
 <script>
-// ===== BUILT-IN GLOBAL GEOGRAPHY (MATCHING ALL 4 SCREEN RECORDINGS) =====
 const NATIONS = {
-  // Americas
-  canada: {
-    name: "CANADA", label: "Canada", x: 145, y: 112, str: 20, color: "#7f8fa6",
-    path: "M65,80 L125,70 L185,78 L215,105 L192,135 L105,138 L74,115 Z",
-    borders: ["usa"]
-  },
-  usa: {
-    name: "USA", label: "United States", x: 148, y: 162, str: 40, color: "#546de5",
-    path: "M74,138 L192,135 L202,168 L172,192 L104,188 L76,162 Z",
-    borders: ["canada"]
-  },
-  brazil: {
-    name: "BRAZIL", label: "Brazil", x: 235, y: 315, str: 20, color: "#3dc1d3",
-    path: "M198,278 L248,284 L276,318 L248,366 L210,356 L192,315 Z",
-    borders: []
-  },
-
-  // Western, Central & Northern Europe
-  germany: {
-    name: "GERMANY", label: "Germany", x: 438, y: 175, str: 85, color: "#b33939",
-    path: "M405,155 L420,144 L434,138 L448,142 L462,144 L478,140 L476,154 L468,166 L480,174 L492,178 L484,188 L465,190 L455,198 L438,200 L424,196 L410,195 L404,182 L400,168 Z",
-    borders: ["poland", "denmark", "benelux", "france", "hungary", "switzerland"]
-  },
-  poland: {
-    name: "POLAND", label: "Poland", x: 512, y: 164, str: 30, color: "#78b18d",
-    path: "M478,140 L496,138 L514,142 L536,138 L552,150 L558,168 L546,186 L526,192 L502,190 L484,188 L492,178 L480,174 L468,166 L476,154 Z",
-    borders: ["germany", "ussr", "lithuania", "hungary", "romania"]
-  },
-  france: {
-    name: "FRANCE", label: "France", x: 356, y: 212, str: 60, color: "#6ab04c",
-    path: "M330,185 L350,180 L370,172 L388,174 L402,186 L410,195 L408,210 L400,222 L404,236 L386,244 L368,244 L356,250 L334,244 L338,226 L326,210 L314,202 Z",
-    borders: ["germany", "benelux", "italy", "spain", "switzerland", "uk"]
-  },
-  uk: {
-    name: "UNITED KINGDOM", label: "United Kingdom", x: 325, y: 148, str: 65, color: "#5c6bc0",
-    path: "M310,104 L326,100 L330,112 L326,122 L336,132 L342,148 L346,158 L328,164 L308,164 L304,156 L312,150 L306,142 L316,132 L310,122 Z",
-    borders: ["ireland", "france", "benelux", "norway"]
-  },
-  ireland: {
-    name: "IRELAND", label: "Ireland", x: 288, y: 142, str: 10, color: "#e58e26",
-    path: "M282,128 L298,125 L300,140 L294,152 L280,154 L276,140 Z",
-    borders: ["uk"]
-  },
-  benelux: {
-    name: "BELGIUM", label: "Belgium", x: 392, y: 162, str: 25, color: "#48dbfb",
-    path: "M382,154 L398,146 L410,154 L405,168 L410,182 L402,186 L388,174 L380,164 Z",
-    borders: ["germany", "france", "uk"]
-  },
-  switzerland: {
-    name: "SWITZERLAND", label: "Switzerland", x: 416, y: 204, str: 25, color: "#a4b0be",
-    path: "M408,198 L424,196 L432,204 L424,212 L410,210 Z",
-    borders: ["germany", "france", "italy"]
-  },
-  denmark: {
-    name: "DENMARK", label: "Denmark", x: 428, y: 120, str: 10, color: "#e1b12c",
-    path: "M420,108 L434,105 L436,120 L444,124 L442,134 L428,138 L420,130 Z",
-    borders: ["germany", "norway", "sweden"]
-  },
-  norway: {
-    name: "NORWAY", label: "Norway", x: 422, y: 78, str: 15, color: "#78e08f",
-    path: "M412,96 L406,84 L412,68 L426,50 L446,34 L470,24 L484,28 L472,40 L452,48 L442,66 L444,86 L434,100 L420,102 Z",
-    borders: ["denmark", "sweden", "finland", "uk"]
-  },
-  sweden: {
-    name: "SWEDEN", label: "Sweden", x: 465, y: 82, str: 25, color: "#60a3bc",
-    path: "M444,86 L442,66 L452,48 L472,40 L486,46 L482,68 L486,90 L474,110 L458,116 L450,104 Z",
-    borders: ["denmark", "norway", "finland"]
-  },
-  finland: {
-    name: "FINLAND", label: "Finland", x: 514, y: 74, str: 20, color: "#cf6a87",
-    path: "M486,46 L502,32 L524,36 L536,56 L544,84 L530,96 L504,96 L496,78 L502,60 Z",
-    borders: ["norway", "sweden", "ussr"]
-  },
-
-  // Baltic States, Balkans & Southern Europe
-  estonia: {
-    name: "ESTONIA", label: "Estonia", x: 522, y: 104, str: 10, color: "#778beb",
-    path: "M508,98 L534,98 L536,110 L508,110 Z",
-    borders: ["latvia", "ussr"]
-  },
-  latvia: {
-    name: "LATVIA", label: "Latvia", x: 524, y: 118, str: 10, color: "#9b89b3",
-    path: "M506,110 L538,110 L540,124 L506,124 Z",
-    borders: ["estonia", "lithuania", "ussr"]
-  },
-  lithuania: {
-    name: "LITHUANIA", label: "Lithuania", x: 522, y: 132, str: 10, color: "#d4a359",
-    path: "M508,124 L536,124 L536,138 L508,138 Z",
-    borders: ["latvia", "poland", "ussr"]
-  },
-  italy: {
-    name: "ITALY", label: "Italy", x: 432, y: 244, str: 45, color: "#e58e26",
-    path: "M410,210 L424,212 L438,208 L452,210 L446,226 L462,246 L478,264 L472,276 L460,286 L450,282 L456,266 L436,246 L420,228 L404,236 L408,220 Z",
-    borders: ["france", "switzerland", "hungary", "yugoslavia", "libya"]
-  },
-  hungary: {
-    name: "HUNGARY", label: "Hungary", x: 486, y: 210, str: 25, color: "#8395a7",
-    path: "M455,198 L484,188 L502,190 L516,202 L512,220 L484,224 L462,218 L452,210 Z",
-    borders: ["germany", "poland", "italy", "yugoslavia", "romania"]
-  },
-  yugoslavia: {
-    name: "YUGOSLAVIA", label: "Yugoslavia", x: 486, y: 242, str: 30, color: "#63cdda",
-    path: "M462,218 L484,224 L512,220 L518,248 L494,262 L474,252 Z",
-    borders: ["italy", "hungary", "romania", "bulgaria", "greece"]
-  },
-  bulgaria: {
-    name: "BULGARIA", label: "Bulgaria", x: 528, y: 242, str: 20, color: "#e77f67",
-    path: "M512,220 L548,224 L548,250 L518,248 Z",
-    borders: ["romania", "yugoslavia", "greece", "turkey"]
-  },
-  greece: {
-    name: "GREECE", label: "Greece", x: 506, y: 274, str: 20, color: "#54a0ff",
-    path: "M494,262 L518,248 L530,264 L516,288 L498,284 Z",
-    borders: ["yugoslavia", "bulgaria", "turkey"]
-  },
-  romania: {
-    name: "ROMANIA", label: "Romania", x: 538, y: 210, str: 30, color: "#d980fa",
-    path: "M502,190 L526,192 L546,186 L562,202 L556,224 L512,220 L516,202 Z",
-    borders: ["poland", "hungary", "yugoslavia", "bulgaria", "ussr"]
-  },
-  spain: {
-    name: "SPAIN", label: "Spain", x: 306, y: 266, str: 30, color: "#8e5d7e",
-    path: "M284,242 L316,240 L348,248 L354,258 L338,278 L326,294 L292,296 L284,284 L286,262 Z",
-    borders: ["france", "portugal"]
-  },
-  portugal: {
-    name: "PORTUGAL", label: "Portugal", x: 274, y: 268, str: 20, color: "#7bed9f",
-    path: "M270,246 L284,246 L284,284 L268,284 Z",
-    borders: ["spain"]
-  },
-
-  // USSR, Middle East & India (Matches Video 4)
-  ussr: {
-    name: "USSR", label: "Soviet Union", x: 675, y: 118, str: 65, color: "#cd843b",
-    path: "M524,36 L875,28 L875,182 L755,182 L685,195 L615,215 L556,224 L562,202 L546,186 L558,168 L552,150 L536,138 L538,124 L536,110 L534,98 L530,96 L544,84 L536,56 Z",
-    borders: ["poland", "finland", "estonia", "latvia", "lithuania", "romania", "turkey", "iran", "afghanistan", "sinkiang", "mongolia"]
-  },
-  turkey: {
-    name: "TURKEY", label: "Turkey", x: 582, y: 256, str: 30, color: "#576574",
-    path: "M536,246 L628,242 L634,268 L542,272 Z",
-    borders: ["bulgaria", "greece", "ussr", "syria", "iran"]
-  },
-  syria: {
-    name: "SYRIA", label: "Syria", x: 598, y: 282, str: 10, color: "#6ab04c",
-    path: "M575,270 L632,268 L632,294 L575,294 Z",
-    borders: ["turkey", "egypt", "saudi", "iran"]
-  },
-  iran: {
-    name: "IRAN", label: "Iran", x: 668, y: 274, str: 15, color: "#4cd137",
-    path: "M632,242 L706,245 L712,302 L642,302 L632,268 Z",
-    borders: ["ussr", "turkey", "syria", "afghanistan", "saudi"]
-  },
-  afghanistan: {
-    name: "AFGHANISTAN", label: "Afghanistan", x: 735, y: 265, str: 10, color: "#2ecc71",
-    path: "M706,245 L762,245 L762,288 L712,288 Z",
-    borders: ["ussr", "iran", "india", "sinkiang"]
-  },
-  india: {
-    name: "BRITISH RAJ", label: "British Raj", x: 775, y: 318, str: 25, color: "#e67e22",
-    path: "M732,288 L818,288 L802,368 L758,368 Z",
-    borders: ["afghanistan", "tibet", "indochina"]
-  },
-  saudi: {
-    name: "SAUDI ARABIA", label: "Saudi Arabia", x: 615, y: 332, str: 10, color: "#e1b12c",
-    path: "M582,295 L642,302 L658,356 L596,362 L578,324 Z",
-    borders: ["egypt", "syria", "iran"]
-  },
-
-  // West, North, Central & East Africa (Matches Video 4: Nigeria, Sudan, Egypt, Kenya)
-  westafrica: {
-    name: "FRENCH WEST AFRICA", label: "French West Africa", x: 355, y: 345, str: 10, color: "#6ab04c",
-    path: "M305,315 L412,315 L414,375 L305,375 Z",
-    borders: ["libya", "nigeria"]
-  },
-  nigeria: {
-    name: "NIGERIA", label: "Nigeria", x: 392, y: 392, str: 10, color: "#5c6bc0",
-    path: "M365,375 L418,375 L418,415 L365,415 Z",
-    borders: ["westafrica", "sudan"]
-  },
-  libya: {
-    name: "LIBYA", label: "Libya", x: 455, y: 325, str: 15, color: "#e58e26",
-    path: "M412,298 L492,302 L494,358 L414,354 Z",
-    borders: ["italy", "westafrica", "egypt", "sudan"]
-  },
-  egypt: {
-    name: "EGYPT", label: "Egypt", x: 532, y: 328, str: 15, color: "#e66767",
-    path: "M492,302 L568,302 L572,358 L494,358 Z",
-    borders: ["libya", "syria", "saudi", "sudan"]
-  },
-  sudan: {
-    name: "SUDAN", label: "Sudan", x: 515, y: 382, str: 10, color: "#e66767",
-    path: "M478,358 L552,358 L552,408 L478,408 Z",
-    borders: ["egypt", "libya", "nigeria", "kenya", "ethiopia"]
-  },
-  kenya: {
-    name: "KENYA", label: "Kenya", x: 535, y: 428, str: 10, color: "#5c6bc0",
-    path: "M505,408 L565,408 L565,448 L505,448 Z",
-    borders: ["sudan", "ethiopia", "southafrica"]
-  },
-  ethiopia: {
-    name: "ETHIOPIA", label: "Ethiopia", x: 585, y: 392, str: 10, color: "#e58e26",
-    path: "M552,362 L624,366 L622,414 L552,412 Z",
-    borders: ["sudan", "kenya"]
-  },
-  southafrica: {
-    name: "UNION OF SOUTH AFRICA", label: "South Africa", x: 485, y: 455, str: 15, color: "#78e08f",
-    path: "M445,425 L515,435 L505,475 L452,475 Z",
-    borders: ["kenya"]
-  },
-
-  // East Asia & Pacific (Matches Dutch East Indies -> Japan in Video 4)
-  sinkiang: {
-    name: "SINKIANG", label: "Sinkiang", x: 795, y: 215, str: 10, color: "#54a0ff",
-    path: "M755,182 L835,182 L835,245 L762,245 Z",
-    borders: ["ussr", "afghanistan", "tibet", "mongolia", "china"]
-  },
-  tibet: {
-    name: "TIBET", label: "Tibet", x: 795, y: 266, str: 10, color: "#1dd1a1",
-    path: "M762,245 L835,245 L835,288 L762,288 Z",
-    borders: ["sinkiang", "india", "china"]
-  },
-  mongolia: {
-    name: "MONGOLIA", label: "Mongolia", x: 878, y: 175, str: 10, color: "#487eb0",
-    path: "M835,152 L922,152 L922,195 L835,195 Z",
-    borders: ["ussr", "sinkiang", "china", "japan"]
-  },
-  china: {
-    name: "CHINA", label: "China", x: 882, y: 242, str: 30, color: "#e58e26",
-    path: "M835,195 L932,195 L948,255 L915,295 L835,288 Z",
-    borders: ["sinkiang", "tibet", "mongolia", "indochina", "japan"]
-  },
-  indochina: {
-    name: "INDO-CHINA", label: "French Indo-China", x: 878, y: 318, str: 15, color: "#4a69bd",
-    path: "M835,288 L915,295 L922,342 L868,345 L845,315 Z",
-    borders: ["india", "china", "eastindies", "japan"]
-  },
-  eastindies: {
-    name: "DUTCH EAST INDIES", label: "Dutch East Indies", x: 895, y: 368, str: 15, color: "#e1b12c",
-    path: "M855,350 L945,352 L948,384 L858,382 Z",
-    borders: ["indochina", "japan", "australia"]
-  },
-  japan: {
-    name: "EMPIRE OF JAPAN", label: "Empire of Japan", x: 995, y: 215, str: 65, color: "#6c5ce7",
-    path: "M955,152 L992,148 L1008,185 L1045,175 L1055,215 L1028,262 L995,265 L1002,225 L975,218 L958,185 Z",
-    borders: ["mongolia", "china", "indochina", "eastindies"]
-  },
-  australia: {
-    name: "AUSTRALIA", label: "Australia", x: 965, y: 422, str: 20, color: "#78e08f",
-    path: "M918,394 L996,390 L1018,432 L988,464 L922,456 Z",
-    borders: ["eastindies"]
-  }
+  canada: { name: "CANADA", label: "Canada", x: 145, y: 112, str: 20, color: "#7f8fa6", path: "M65,80 L125,70 L185,78 L215,105 L192,135 L105,138 L74,115 Z", borders: ["usa"] },
+  usa: { name: "USA", label: "United States", x: 148, y: 162, str: 40, color: "#546de5", path: "M74,138 L192,135 L202,168 L172,192 L104,188 L76,162 Z", borders: ["canada"] },
+  brazil: { name: "BRAZIL", label: "Brazil", x: 235, y: 315, str: 20, color: "#3dc1d3", path: "M198,278 L248,284 L276,318 L248,366 L210,356 L192,315 Z", borders: [] },
+  germany: { name: "GERMANY", label: "Germany", x: 438, y: 175, str: 85, color: "#b33939", path: "M405,155 L420,144 L434,138 L448,142 L462,144 L478,140 L476,154 L468,166 L480,174 L492,178 L484,188 L465,190 L455,198 L438,200 L424,196 L410,195 L404,182 L400,168 Z", borders: ["poland", "denmark", "benelux", "france", "hungary", "switzerland"] },
+  poland: { name: "POLAND", label: "Poland", x: 512, y: 164, str: 30, color: "#78b18d", path: "M478,140 L496,138 L514,142 L536,138 L552,150 L558,168 L546,186 L526,192 L502,190 L484,188 L492,178 L480,174 L468,166 L476,154 Z", borders: ["germany", "ussr", "lithuania", "hungary", "romania"] },
+  france: { name: "FRANCE", label: "France", x: 356, y: 212, str: 60, color: "#6ab04c", path: "M330,185 L350,180 L370,172 L388,174 L402,186 L410,195 L408,210 L400,222 L404,236 L386,244 L368,244 L356,250 L334,244 L338,226 L326,210 L314,202 Z", borders: ["germany", "benelux", "italy", "spain", "switzerland", "uk"] },
+  uk: { name: "UNITED KINGDOM", label: "United Kingdom", x: 325, y: 148, str: 65, color: "#5c6bc0", path: "M310,104 L326,100 L330,112 L326,122 L336,132 L342,148 L346,158 L328,164 L308,164 L304,156 L312,150 L306,142 L316,132 L310,122 Z", borders: ["ireland", "france", "benelux", "norway"] },
+  ireland: { name: "IRELAND", label: "Ireland", x: 288, y: 142, str: 10, color: "#e58e26", path: "M282,128 L298,125 L300,140 L294,152 L280,154 L276,140 Z", borders: ["uk"] },
+  benelux: { name: "BELGIUM", label: "Belgium", x: 392, y: 162, str: 25, color: "#48dbfb", path: "M382,154 L398,146 L410,154 L405,168 L410,182 L402,186 L388,174 L380,164 Z", borders: ["germany", "france", "uk"] },
+  switzerland: { name: "SWITZERLAND", label: "Switzerland", x: 416, y: 204, str: 25, color: "#a4b0be", path: "M408,198 L424,196 L432,204 L424,212 L410,210 Z", borders: ["germany", "france", "italy"] },
+  denmark: { name: "DENMARK", label: "Denmark", x: 428, y: 120, str: 10, color: "#e1b12c", path: "M420,108 L434,105 L436,120 L444,124 L442,134 L428,138 L420,130 Z", borders: ["germany", "norway", "sweden"] },
+  norway: { name: "NORWAY", label: "Norway", x: 422, y: 78, str: 15, color: "#78e08f", path: "M412,96 L406,84 L412,68 L426,50 L446,34 L470,24 L484,28 L472,40 L452,48 L442,66 L444,86 L434,100 L420,102 Z", borders: ["denmark", "sweden", "finland", "uk"] },
+  sweden: { name: "SWEDEN", label: "Sweden", x: 465, y: 82, str: 25, color: "#60a3bc", path: "M444,86 L442,66 L452,48 L472,40 L486,46 L482,68 L486,90 L474,110 L458,116 L450,104 Z", borders: ["denmark", "norway", "finland"] },
+  finland: { name: "FINLAND", label: "Finland", x: 514, y: 74, str: 20, color: "#cf6a87", path: "M486,46 L502,32 L524,36 L536,56 L544,84 L530,96 L504,96 L496,78 L502,60 Z", borders: ["norway", "sweden", "ussr"] },
+  estonia: { name: "ESTONIA", label: "Estonia", x: 522, y: 104, str: 10, color: "#778beb", path: "M508,98 L534,98 L536,110 L508,110 Z", borders: ["latvia", "ussr"] },
+  latvia: { name: "LATVIA", label: "Latvia", x: 524, y: 118, str: 10, color: "#9b89b3", path: "M506,110 L538,110 L540,124 L506,124 Z", borders: ["estonia", "lithuania", "ussr"] },
+  lithuania: { name: "LITHUANIA", label: "Lithuania", x: 522, y: 132, str: 10, color: "#d4a359", path: "M508,124 L536,124 L536,138 L508,138 Z", borders: ["latvia", "poland", "ussr"] },
+  italy: { name: "ITALY", label: "Italy", x: 432, y: 244, str: 45, color: "#e58e26", path: "M410,210 L424,212 L438,208 L452,210 L446,226 L462,246 L478,264 L472,276 L460,286 L450,282 L456,266 L436,246 L420,228 L404,236 L408,220 Z", borders: ["france", "switzerland", "hungary", "yugoslavia", "libya"] },
+  hungary: { name: "HUNGARY", label: "Hungary", x: 486, y: 210, str: 25, color: "#8395a7", path: "M455,198 L484,188 L502,190 L516,202 L512,220 L484,224 L462,218 L452,210 Z", borders: ["germany", "poland", "italy", "yugoslavia", "romania"] },
+  yugoslavia: { name: "YUGOSLAVIA", label: "Yugoslavia", x: 486, y: 242, str: 30, color: "#63cdda", path: "M462,218 L484,224 L512,220 L518,248 L494,262 L474,252 Z", borders: ["italy", "hungary", "romania", "bulgaria", "greece"] },
+  bulgaria: { name: "BULGARIA", label: "Bulgaria", x: 528, y: 242, str: 20, color: "#e77f67", path: "M512,220 L548,224 L548,250 L518,248 Z", borders: ["romania", "yugoslavia", "greece", "turkey"] },
+  greece: { name: "GREECE", label: "Greece", x: 506, y: 274, str: 20, color: "#54a0ff", path: "M494,262 L518,248 L530,264 L516,288 L498,284 Z", borders: ["yugoslavia", "bulgaria", "turkey"] },
+  romania: { name: "ROMANIA", label: "Romania", x: 538, y: 210, str: 30, color: "#d980fa", path: "M502,190 L526,192 L546,186 L562,202 L556,224 L512,220 L516,202 Z", borders: ["poland", "hungary", "yugoslavia", "bulgaria", "ussr"] },
+  spain: { name: "SPAIN", label: "Spain", x: 306, y: 266, str: 30, color: "#8e5d7e", path: "M284,242 L316,240 L348,248 L354,258 L338,278 L326,294 L292,296 L284,284 L286,262 Z", borders: ["france", "portugal"] },
+  portugal: { name: "PORTUGAL", label: "Portugal", x: 274, y: 268, str: 20, color: "#7bed9f", path: "M270,246 L284,246 L284,284 L268,284 Z", borders: ["spain"] },
+  ussr: { name: "USSR", label: "Soviet Union", x: 675, y: 118, str: 65, color: "#cd843b", path: "M524,36 L875,28 L875,182 L755,182 L685,195 L615,215 L556,224 L562,202 L546,186 L558,168 L552,150 L536,138 L538,124 L536,110 L534,98 L530,96 L544,84 L536,56 Z", borders: ["poland", "finland", "estonia", "latvia", "lithuania", "romania", "turkey", "iran", "afghanistan", "sinkiang", "mongolia"] },
+  turkey: { name: "TURKEY", label: "Turkey", x: 582, y: 256, str: 30, color: "#576574", path: "M536,246 L628,242 L634,268 L542,272 Z", borders: ["bulgaria", "greece", "ussr", "syria", "iran"] },
+  syria: { name: "SYRIA", label: "Syria", x: 598, y: 282, str: 10, color: "#6ab04c", path: "M575,270 L632,268 L632,294 L575,294 Z", borders: ["turkey", "egypt", "saudi", "iran"] },
+  iran: { name: "IRAN", label: "Iran", x: 668, y: 274, str: 15, color: "#4cd137", path: "M632,242 L706,245 L712,302 L642,302 L632,268 Z", borders: ["ussr", "turkey", "syria", "afghanistan", "saudi"] },
+  afghanistan: { name: "AFGHANISTAN", label: "Afghanistan", x: 735, y: 265, str: 10, color: "#2ecc71", path: "M706,245 L762,245 L762,288 L712,288 Z", borders: ["ussr", "iran", "india", "sinkiang"] },
+  india: { name: "BRITISH RAJ", label: "British Raj", x: 775, y: 318, str: 25, color: "#e67e22", path: "M732,288 L818,288 L802,368 L758,368 Z", borders: ["afghanistan", "tibet", "indochina"] },
+  saudi: { name: "SAUDI ARABIA", label: "Saudi Arabia", x: 615, y: 332, str: 10, color: "#e1b12c", path: "M582,295 L642,302 L658,356 L596,362 L578,324 Z", borders: ["egypt", "syria", "iran"] },
+  westafrica: { name: "FRENCH WEST AFRICA", label: "French West Africa", x: 355, y: 345, str: 10, color: "#6ab04c", path: "M305,315 L412,315 L414,375 L305,375 Z", borders: ["libya", "nigeria"] },
+  nigeria: { name: "NIGERIA", label: "Nigeria", x: 392, y: 392, str: 10, color: "#5c6bc0", path: "M365,375 L418,375 L418,415 L365,415 Z", borders: ["westafrica", "sudan"] },
+  libya: { name: "LIBYA", label: "Libya", x: 455, y: 325, str: 15, color: "#e58e26", path: "M412,298 L492,302 L494,358 L414,354 Z", borders: ["italy", "westafrica", "egypt", "sudan"] },
+  egypt: { name: "EGYPT", label: "Egypt", x: 532, y: 328, str: 15, color: "#e66767", path: "M492,302 L568,302 L572,358 L494,358 Z", borders: ["libya", "syria", "saudi", "sudan"] },
+  sudan: { name: "SUDAN", label: "Sudan", x: 515, y: 382, str: 10, color: "#e66767", path: "M478,358 L552,358 L552,408 L478,408 Z", borders: ["egypt", "libya", "nigeria", "kenya", "ethiopia"] },
+  kenya: { name: "KENYA", label: "Kenya", x: 535, y: 428, str: 10, color: "#5c6bc0", path: "M505,408 L565,408 L565,448 L505,448 Z", borders: ["sudan", "ethiopia", "southafrica"] },
+  ethiopia: { name: "ETHIOPIA", label: "Ethiopia", x: 585, y: 392, str: 10, color: "#e58e26", path: "M552,362 L624,366 L622,414 L552,412 Z", borders: ["sudan", "kenya"] },
+  southafrica: { name: "UNION OF SOUTH AFRICA", label: "South Africa", x: 485, y: 455, str: 15, color: "#78e08f", path: "M445,425 L515,435 L505,475 L452,475 Z", borders: ["kenya"] },
+  sinkiang: { name: "SINKIANG", label: "Sinkiang", x: 795, y: 215, str: 10, color: "#54a0ff", path: "M755,182 L835,182 L835,245 L762,245 Z", borders: ["ussr", "afghanistan", "tibet", "mongolia", "china"] },
+  tibet: { name: "TIBET", label: "Tibet", x: 795, y: 266, str: 10, color: "#1dd1a1", path: "M762,245 L835,245 L835,288 L762,288 Z", borders: ["sinkiang", "india", "china"] },
+  mongolia: { name: "MONGOLIA", label: "Mongolia", x: 878, y: 175, str: 10, color: "#487eb0", path: "M835,152 L922,152 L922,195 L835,195 Z", borders: ["ussr", "sinkiang", "china", "japan"] },
+  china: { name: "CHINA", label: "China", x: 882, y: 242, str: 30, color: "#e58e26", path: "M835,195 L932,195 L948,255 L915,295 L835,288 Z", borders: ["sinkiang", "tibet", "mongolia", "indochina", "japan"] },
+  indochina: { name: "INDO-CHINA", label: "French Indo-China", x: 878, y: 318, str: 15, color: "#4a69bd", path: "M835,288 L915,295 L922,342 L868,345 L845,315 Z", borders: ["india", "china", "eastindies", "japan"] },
+  eastindies: { name: "DUTCH EAST INDIES", label: "Dutch East Indies", x: 895, y: 368, str: 15, color: "#e1b12c", path: "M855,350 L945,352 L948,384 L858,382 Z", borders: ["indochina", "japan", "australia"] },
+  japan: { name: "EMPIRE OF JAPAN", label: "Empire of Japan", x: 995, y: 215, str: 65, color: "#6c5ce7", path: "M955,152 L992,148 L1008,185 L1045,175 L1055,215 L1028,262 L995,265 L1002,225 L975,218 L958,185 Z", borders: ["mongolia", "china", "indochina", "eastindies"] },
+  australia: { name: "AUSTRALIA", label: "Australia", x: 965, y: 422, str: 20, color: "#78e08f", path: "M918,394 L996,390 L1018,432 L988,464 L922,456 Z", borders: ["eastindies"] }
 };
 
 const MONTHS = [
@@ -793,7 +557,6 @@ const MONTHS = [
   "November 1942", "February 1943", "June 1944", "May 1945"
 ];
 
-// ===== GAME STATE =====
 let state = {
   monthIdx: 0,
   turn: 0,
@@ -811,7 +574,6 @@ let cutsceneTimer = null;
 let activeCutsceneFinish = null;
 let cam = { x: -495, y: -155, k: 2.15 };
 
-// ===== SCRIPTED SCENARIOS (1939 -> 1942 GLOBAL CONQUEST & USSR WAR) =====
 const SCENARIOS = [
   {
     choices: [
@@ -937,12 +699,12 @@ const SCENARIOS = [
         label: "Annex British colonial territories",
         score: 5, verdict: "Decisive",
         narrative: "You formally annex the former British colonies in Africa, the Middle East, and India into the new Greater German Reich. Your administration takes control of the world's most vital sea lanes and resource centers from Cairo to Delhi!",
-        mapSummary: "On the map: India, British Raj, Egypt, Sudan, Kenya, and Nigeria fall to Germany.",
+        mapSummary: "On the map: India, Syria, Egypt, Sudan, Kenya, and Nigeria fall to Germany.",
         effect: { army: -2, industry: +15, morale: +5 },
         risk: 3,
         steps: [
           { banner: "India → Germany · 1/6", focus: { x: -1020, y: -380, k: 2.15 }, arrow: ["iran", "india"], conquer: ["india"] },
-          { banner: "British Raj → Germany · 2/6", focus: { x: -1020, y: -380, k: 2.15 }, conquer: ["syria"] },
+          { banner: "Syria → Germany · 2/6", focus: { x: -820, y: -350, k: 2.2 }, conquer: ["syria"] },
           { banner: "Egypt → Germany · 3/6", focus: { x: -690, y: -410, k: 2.2 }, arrow: ["syria", "egypt"], conquer: ["egypt"] },
           { banner: "Sudan → Germany · 4/6", focus: { x: -690, y: -480, k: 2.2 }, arrow: ["egypt", "sudan"], conquer: ["sudan"] },
           { banner: "Kenya → Germany · 5/6", focus: { x: -690, y: -540, k: 2.2 }, arrow: ["sudan", "kenya"], conquer: ["kenya"] },
@@ -1026,13 +788,12 @@ const AI_COUNTERATTACKS = [
   }
 ];
 
-// ===== CAMERA REGION PRESETS & TOUCH PAN/ZOOM =====
 function applyCamera(instant = false) {
   const g = document.getElementById("camera-group");
   if (!g) return;
   if (instant) g.classList.add("dragging");
   else g.classList.remove("dragging");
-  g.setAttribute("transform", `translate(${cam.x}, ${cam.y}) scale(${cam.k})`);
+  g.setAttribute("transform", "translate(" + cam.x + ", " + cam.y + ") scale(" + cam.k + ")");
 }
 
 function focusRegion(mode) {
@@ -1047,18 +808,19 @@ function focusRegion(mode) {
 function initTouchPanZoom() {
   const svg = document.getElementById("world-svg");
   let dragging = false;
-  let lastX = 0, lastY = 0;
+  let lastX = 0;
+  let lastY = 0;
   let initialPinchDist = null;
   let initialScale = 1;
 
-  svg.addEventListener("pointerdown", e => {
+  svg.addEventListener("pointerdown", function(e) {
     if (e.target.classList.contains("land")) return;
     dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
   });
 
-  window.addEventListener("pointermove", e => {
+  window.addEventListener("pointermove", function(e) {
     if (!dragging) return;
     cam.x += (e.clientX - lastX) * 1.55;
     cam.y += (e.clientY - lastY) * 1.55;
@@ -1067,16 +829,81 @@ function initTouchPanZoom() {
     applyCamera(true);
   });
 
-  window.addEventListener("pointerup", () => {
+  window.addEventListener("pointerup", function() {
     dragging = false;
-    document.getElementById("camera-group")?.classList.remove("dragging");
+    const g = document.getElementById("camera-group");
+    if (g) g.classList.remove("dragging");
   });
 
-  svg.addEventListener("touchstart", e => {
+  svg.addEventListener("touchstart", function(e) {
     if (e.touches.length === 2) {
       dragging = false;
       const dx = e.touches[0].clientX - e.touches[1].clientX;
       const dy = e.touches[0].clientY - e.touches[1].clientY;
       initialPinchDist = Math.hypot(dx, dy);
       initialScale = cam.k;
-    
+    }
+  }, { passive: true });
+
+  svg.addEventListener("touchmove", function(e) {
+    if (e.touches.length === 2 && initialPinchDist) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      cam.k = Math.max(0.75, Math.min(3.5, initialScale * (dist / initialPinchDist)));
+      applyCamera(true);
+    }
+  }, { passive: true });
+
+  svg.addEventListener("touchend", function() {
+    initialPinchDist = null;
+    const g = document.getElementById("camera-group");
+    if (g) g.classList.remove("dragging");
+  });
+}
+
+function renderMap(casualtyBadge = null) {
+  const landLayer = document.getElementById("land-layer");
+  const badgeLayer = document.getElementById("badge-layer");
+  let landHtml = "";
+  let badgeHtml = "";
+
+  Object.entries(NATIONS).forEach(function([id, n]) {
+    const isOwned = state.owned.includes(id);
+    const isWar = state.atWar.includes(id);
+    const isAlly = state.allies.includes(id);
+
+    let cls = "land";
+    if (isOwned) cls += " axis-border";
+    else if (isWar) cls += " war-border";
+    else if (isAlly) cls += " ally-border";
+    if (selectedId === id) cls += " selected-border";
+
+    let fill = isOwned ? "#b33939" : n.color;
+    if (n.ownerOverride === "japan") fill = "#6c5ce7";
+
+    landHtml += '<path id="land-' + id + '" class="' + cls + '" d="' + n.path + '" fill="' + fill + '" onclick="selectNation(\'' + id + '\', event)"></path>';
+
+    const small = ["estonia", "latvia", "lithuania", "syria", "afghanistan", "sinkiang", "tibet", "nigeria", "sudan", "kenya"].includes(id);
+    const fontSize = id === "germany" ? 8 : (small ? 5.0 : 6.4);
+    badgeHtml += '<text x="' + n.x + '" y="' + (n.y + 12) + '" text-anchor="middle" font-family="Georgia, serif" font-size="' + fontSize + '" font-weight="bold" fill="#fff" stroke="#000" stroke-width="1.8" paint-order="stroke" pointer-events="none">' + n.name + '</text>';
+
+    if ((!isOwned && !n.ownerOverride) || id === "germany") {
+      const val = id === "germany" ? state.army : n.str;
+      const strokeCol = isWar ? "#ff4757" : isAlly ? "#3498db" : "#d4af37";
+      const r = small ? 5.8 : 7.5;
+      const numSize = small ? 5.6 : 7;
+      badgeHtml += '<g transform="translate(' + n.x + ', ' + n.y + ')" pointer-events="none">';
+      badgeHtml += '<circle r="' + r + '" fill="#18181e" stroke="' + strokeCol + '" stroke-width="1.3"></circle>';
+      badgeHtml += '<text y="2.4" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="' + numSize + '" font-weight="bold" fill="#fff">' + val + '</text>';
+
+      if (id === "germany") {
+        badgeHtml += '<circle cx="7" cy="-6.5" r="3.6" fill="#b89428"></circle>';
+      } else if (isWar) {
+        badgeHtml += '<circle cx="7" cy="-6.5" r="3.8" fill="#c0392b"></circle><text x="7" y="-4.5" text-anchor="middle" font-size="5" fill="#fff">⚔</text>';
+      } else if (isAlly) {
+        badgeHtml += '<circle cx="7" cy="-6.5" r="3.8" fill="#2980b9"></circle>';
+      }
+
+      if (casualtyBadge && casualtyBadge.id === id) {
+        badgeHtml += '<text x="16" y="-3" font-family="-apple-system, sans-serif" font-size="9" font-weight="bold" fill="#ff6b6b" stroke="#000" stroke-width="1.6" paint-order="stroke">' + casualtyBadge.val +
