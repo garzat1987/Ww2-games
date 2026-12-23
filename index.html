@@ -543,3 +543,230 @@ function handleMapAction(action, id) {
       runTurnFlow("Propose an alliance to " + n.label, 2, "Rejected", n.label + " is actively at war with Germany and refuses all diplomatic envoys.", "On the map: " + n.label + " rejects Axis pact.", [{ banner: n.label + " Rejects Pact" }], null, 1, false);
     } else {
       runTurnFlow("Propose an alliance to " + n.label, 4, "Strong", "You sign a formal military alliance with the leader of " + n.label + ", turning the Axis into a lethal
+fighting partnership.", "On the map: " + n.label + " joins the Axis alliance.", [{ banner: n.label + " is now your ally · 1/1", makeAlly: [id] }], { morale: 4, industry: 3 }, 1, false);
+}
+} else if (action === "trade") {
+if (state.atWar.includes(id)) {
+runTurnFlow("Trade offer to " + n.label, 1, "Embargoed", "Active hostilities and naval blockades prevent commerce with " + n.label + ".", "On the map: Naval embargo blocks trade with " + n.label + ".", [{ banner: "Embargo Active · " + n.label }], null, 1, false);
+} else {
+runTurnFlow("Expand trade with " + n.label, 4, "Productive", "Commercial convoys from " + n.label + " deliver vital raw materials to German factories (+5 Industry).", "On the map: Trade convoys arrive from " + n.label + ".", [{ banner: "Trade Agreement · " + n.label }], { industry: 5 }, 1, false);
+}
+}
+}
+ function clamp(v) { return Math.max(0, Math.min(100, v)); }
+ function applyEffect(eff) {
+if (!eff) return;
+if (eff.army) state.army = clamp(state.army + eff.army);
+if (eff.industry) state.industry = clamp(state.industry + eff.industry);
+if (eff.morale) state.morale = clamp(state.morale + eff.morale);
+NATIONS.germany.str = state.army;
+if (state.owned.length >= 6) state.rank = "1st";
+else if (state.army >= 86 && state.industry >= 70) state.rank = "1st";
+else if (state.army < 45) state.rank = "3rd";
+else if (state.morale < 45) state.rank = "3rd";
+else state.rank = "2nd";
+}
+function applyEffect(eff) {
+if (!eff) return;
+if (eff.army) state.army = clamp(state.army + eff.army);
+if (eff.industry) state.industry = clamp(state.industry + eff.industry);
+if (eff.morale) state.morale = clamp(state.morale + eff.morale);
+NATIONS.germany.str = state.army;
+if (state.owned.length >= 6) state.rank = "1st";
+else if (state.army >= 86 && state.industry >= 70) state.rank = "1st";
+else if (state.army < 45) state.rank = "3rd";
+else if (state.morale < 45) state.rank = "3rd";
+else state.rank = "2nd";
+}
+ function applyStepState(step) {
+if (step.conquer) {
+step.conquer.forEach(function(id) {
+if (!state.owned.includes(id)) state.owned.push(id);
+state.atWar = state.atWar.filter(function(w) { return w !== id; });
+state.allies = state.allies.filter(function(a) { return a !== id; });
+});
+}
+if (step.japanTake) {
+step.japanTake.forEach(function(id) {
+if (!state.owned.includes(id) && NATIONS[id]) NATIONS[id].ownerOverride = "japan";
+});
+}
+if (step.declareWar) {
+step.declareWar.forEach(function(id) {
+if (!state.owned.includes(id) && !state.atWar.includes(id)) state.atWar.push(id);
+});
+}
+if (step.makeAlly) {
+step.makeAlly.forEach(function(id) {
+if (!state.owned.includes(id) && !state.allies.includes(id)) state.allies.push(id);
+});
+}
+if (step.focus) {
+cam = { x: step.focus.x, y: step.focus.y, k: step.focus.k };
+applyCamera(false);
+}
+if (step.arrow) drawCurvedArrow(step.arrow [0], step.arrow [1]);
+else document.getElementById("arrow-layer").innerHTML = "";
+const banner = document.getElementById("cutscene-banner");
+banner.textContent = step.banner;
+banner.style.display = "flex";
+renderMap(step.casualty ? step.casualty : null);
+}
+function skipCutscene() {
+if (cutsceneTimer) { clearTimeout(cutsceneTimer); cutsceneTimer = null; }
+if (activeCutsceneFinish) {
+const fn = activeCutsceneFinish;
+activeCutsceneFinish = null;
+fn();
+}
+}
+function runTurnFlow(playerLabel, score, verdict, narrative, mapSummary, steps, effect, risk, isStory) {
+closeNationPill();
+const feed = document.getElementById("feed");
+const thinkingId = "think-" + Date.now();
+feed.insertAdjacentHTML("beforeend",
+'' + playerLabel + '' +
+' The Game Master considers...'
+);
+feed.scrollTop = feed.scrollHeight;
+document.getElementById("map-controls").style.display = "none";
+document.getElementById("skip-btn").style.display = "block";
+let stepIdx = 0;
+const finishTurn = function() {
+while (stepIdx < steps.length) { applyStepState(steps[stepIdx]); stepIdx++; }
+document.getElementById("skip-btn").style.display = "none";
+document.getElementById("map-controls").style.display = "flex";
+document.getElementById("arrow-layer").innerHTML = "";
+state.monthIdx++;
+if (isStory) state.turn++;
+applyEffect(effect);
+let counterHtml = "";
+if (Math.random() < (0.2 + risk * 0.06)) {
+const strike = AI_COUNTERATTACKS[Math.floor(Math.random() * AI_COUNTERATTACKS.length)];
+applyEffect(strike.effect);
+counterHtml = 'AI Counterattack (' + strike.title + '): ' + strike.text + '';
+}
+const thinkEl = document.getElementById(thinkingId);
+if (thinkEl) thinkEl.remove();
+const dateStr = MONTHS[state.monthIdx] ? MONTHS[state.monthIdx] : ("Month " + (state.monthIdx + 1));
+const stars = "★".repeat(score) + "☆".repeat(5 - score);
+feed.insertAdjacentHTML("beforeend",
+'' + dateStr + '' +
+'Goal Score: ' + stars + ' ' + verdict + '' +
+'' + narrative + '' +
+'' + (mapSummary ? mapSummary : "") + '' + counterHtml
+);
+feed.scrollTop = feed.scrollHeight;
+renderMap(null);
+renderDock();
+};
+activeCutsceneFinish = finishTurn;
+function playNextStep() {
+if (stepIdx < steps.length) {
+applyStepState(steps[stepIdx]); stepIdx++;
+cutsceneTimer = setTimeout(playNextStep, 1100);
+} else {
+activeCutsceneFinish = null;
+finishTurn();
+}
+}
+playNextStep();
+}
+function submitCustomOrder(e) {
+e.preventDefault();
+const input = document.getElementById("custom-input");
+const text = input.value.trim();
+if (!text) return;
+input.value = "";
+const lower = text.toLowerCase();
+const matchedIds = Object.keys(NATIONS).filter(function(k) {
+return k !== "germany" && (lower.includes(k) ? true : lower.includes(NATIONS[k].label.toLowerCase()));
+});
+if (lower.includes("nuclear") ? true : (lower.includes("atomic") ? true : lower.includes("reactor"))) {
+const nStep = SCENARIOS [4].choices [0];
+return runTurnFlow(text, nStep.score, nStep.verdict, nStep.narrative, nStep.mapSummary, nStep.steps, nStep.effect, nStep.risk, false);
+}
+const hasAllyWord = lower.includes("ally") ? true : (lower.includes("alley") ? true : lower.includes("pact"));
+if (matchedIds.length > 1 && hasAllyWord) {
+const valid = matchedIds.filter(function(id) { return !state.owned.includes(id) && !state.allies.includes(id) && !state.atWar.includes(id); });
+if (valid.length > 0) {
+const names = valid.map(function(id) { return NATIONS[id].label; }).join(" and ");
+const steps = valid.map(function(id, idx) {
+return { banner: NATIONS[id].label + " is now your ally · " + (idx + 1) + "/" + valid.length, focus: { x: -660, y: -270, k: 2.3 }, makeAlly: [id] };
+});
+return runTurnFlow(text, 4, "Strong", names + " sign the Tripartite Pact with Berlin, securing your flanks.", "On the map: " + names + " join the Axis alliance.", steps, { morale: 4 * valid.length, industry: 3 * valid.length }, 1, false);
+}
+}
+if (matchedIds.length >= 1) {
+const target = matchedIds [0];
+if (hasAllyWord) return handleMapAction("ally", target);
+if (lower.includes("trade")) return handleMapAction("trade", target);
+return handleMapAction("attack", target);
+}
+if (lower.includes("panzer") ? true : lower.includes("tank")) {
+runTurnFlow(text, 4, "Strong", "Your veteran panzer divisions rush to the front (+6 Army, -2 Industry).", "On the map: Panzer divisions reinforce the front.", [{ banner: "Panzer Divisions Deployed · 1/1", focus: { x: -720, y: -200, k: 2.25 } }], { army: 6, industry: -2 }, 1, false);
+} else {
+runTurnFlow(text, 3, "Executed", 'High Command relays your directive: "' + text + '". Field commanders prepare for the next phase.', "On the map: High Command updates operational plans.", [{ banner: "Directive Issued · 1/1" }], { morale: 2, industry: 2 }, 1, false);
+}
+}
+function renderDock() {
+document.getElementById("stat-rank").textContent = state.rank;
+document.getElementById("stat-army").textContent = state.army + "/100";
+document.getElementById("stat-industry").textContent = state.industry + "/100";
+document.getElementById("stat-morale").textContent = state.morale + "/100";
+const list = document.getElementById("choices-list");
+list.innerHTML = "";
+if (state.army <= 0 ? true : state.morale <= 0) {
+list.innerHTML = 'High Command has collapsed — Tap to restart 1939';
+return;
+}
+const scenario = SCENARIOS[state.turn];
+if (scenario) {
+scenario.choices.forEach(function(c) {
+const btn = document.createElement("button");
+btn.className = "choice-card"; btn.textContent = c.label;
+btn.onclick = function() { runTurnFlow(c.label, c.score, c.verdict, c.narrative, c.mapSummary, c.steps, c.effect, c.risk, true); };
+list.appendChild(btn);
+});
+} else {
+const lateWar = [
+{ label: "Deploy panzers to the East", score: 4, verdict: "Fair", narrative: "Veteran panzer divisions rush from the West to slow the Red Army's advance (+6 Army).", mapSummary: "On the map: Panzer corps stabilize the Eastern Front.", effect: { army: 6, industry: -2 }, risk: 3, steps: [{ banner: "Panzer Corps Stabilize Front · 1/1", focus: { x: -740, y: -200, k: 2.25 } }] },
+{ label: "Focus all jets on USSR", score: 4, verdict: "Strong", narrative: "Squadrons of Me 262 jet interceptors sweep the eastern skies (+4 Morale).", mapSummary: "On the map: Luftwaffe jet squadrons secure air superiority.", effect: { morale: 4, industry: 2 }, risk: 2, steps: [{ banner: "Jet Squadrons Deployed East · 1/1", focus: { x: -760, y: -190, k: 2.2 } }] },
+{ label: "Speed up the atomic bomb", score: 5, verdict: "Decisive", narrative: "Scientists accelerate heavy-water enrichment and uranium assembly (+5 Industry, +5 Morale).", mapSummary: "On the map: Atomic research enters final testing.", effect: { industry: 5, morale: 5 }, risk: 2, steps: [{ banner: "Atomic Research Accelerated · 1/1", focus: { x: -530, y: -195, k: 2.3 } }] }
+];
+lateWar.forEach(function(c) {
+const btn = document.createElement("button");
+btn.className = "choice-card"; btn.textContent = c.label;
+btn.onclick = function() { runTurnFlow(c.label, c.score, c.verdict, c.narrative, c.mapSummary, c.steps, c.effect, c.risk, false); };
+list.appendChild(btn);
+});
+}
+}
+function toggleDock() {
+const dock = document.getElementById("dock"), btn = document.getElementById("dock-toggle");
+dock.classList.toggle("collapsed");
+btn.textContent = dock.classList.contains("collapsed") ? "⌃" : "⌄";
+}
+function saveGame() {
+localStorage.setItem("ww2_commander_v7", JSON.stringify(state));
+const banner = document.getElementById("cutscene-banner");
+banner.textContent = "Campaign Saved"; banner.style.display = "flex";
+}
+function loadGame() {
+const raw = localStorage.getItem("ww2_commander_v7");
+if (!raw) return;
+state = JSON.parse(raw);
+renderMap(null); renderDock();
+const banner = document.getElementById("cutscene-banner");
+banner.textContent = "Campaign Loaded"; banner.style.display = "flex";
+}
+function resetGame() {
+localStorage.removeItem("ww2_commander_v7");
+location.reload();
+}
+applyCamera(true);
+initTouchPanZoom();
+renderMap(null);
+renderDock();
+
+
