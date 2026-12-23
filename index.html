@@ -13,15 +13,6 @@
 <meta name="theme-color" content="#0b0b0d">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23111114'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23d4af37' stroke-width='5'/%3E%3Ctext x='90' y='88' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23d4af37'%3EWW2%3C/text%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='Georgia,serif' font-size='18' letter-spacing='2' fill='%23eceae4'%3E1939%3C/text%3E%3C/svg%3E">
 
-<!-- Classic Editorial Serif Fonts -->
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
-
-<!-- D3.js & TopoJSON for Real World Map -->
-<script src="https://jsdelivr.net"></script>
-<script src="https://jsdelivr.net"></script>
-
 <style>
   * {
     box-sizing: border-box;
@@ -36,23 +27,24 @@
     --gold-bubble: #b89428;
     --text: #eceae4;
     --muted: #9a968c;
-    --border: rgba(255, 255, 255, 0.1);
-    --ocean: #0c1926;
+    --border: rgba(255, 255, 255, 0.12);
+    --ocean: #0d1d2e;
   }
   html, body {
     margin: 0;
     padding: 0;
     height: 100%;
     width: 100%;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+    background-color: #0b0b0d;
+    color: #eceae4;
+    font-family: Georgia, "Times New Roman", serif;
     overflow: hidden;
   }
 
   .app {
     display: flex;
     flex-direction: column;
+    height: 100vh;
     height: 100dvh;
     max-width: 560px;
     margin: 0 auto;
@@ -65,6 +57,7 @@
   .map-stage {
     position: relative;
     width: 100%;
+    height: 39vh;
     height: 39dvh;
     min-height: 245px;
     background: var(--ocean);
@@ -79,29 +72,27 @@
     touch-action: none;
   }
   .land {
-    stroke: #181a1f;
-    stroke-width: 0.7px;
+    stroke: #14161a;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
     cursor: pointer;
     transition: fill 0.35s ease;
   }
-  .land:hover {
-    filter: brightness(1.12);
-  }
   .axis-border {
     stroke: #f1c40f;
-    stroke-width: 1.5px;
+    stroke-width: 2.2;
   }
   .war-border {
     stroke: #ff4757;
-    stroke-width: 1.3px;
+    stroke-width: 1.8;
   }
   .ally-border {
     stroke: #2ed573;
-    stroke-width: 1.3px;
+    stroke-width: 1.8;
   }
   .selected-border {
     stroke: #ffffff !important;
-    stroke-width: 2px !important;
+    stroke-width: 2.8 !important;
   }
 
   /* Top-Left Floating Country Action Pill */
@@ -109,17 +100,15 @@
     position: absolute;
     top: 10px;
     left: 10px;
-    background: rgba(18, 18, 22, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(18, 18, 22, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 14px;
     padding: 8px 11px;
     display: none;
     flex-direction: column;
     gap: 8px;
     z-index: 20;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
   }
   .pill-top {
     display: flex;
@@ -143,7 +132,7 @@
   .pill-btn {
     background: #25252c;
     color: var(--text);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 16px;
     padding: 5px 12px;
     font-family: -apple-system, BlinkMacSystemFont, sans-serif;
@@ -171,11 +160,9 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: rgba(18, 18, 22, 0.88);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(18, 18, 22, 0.9);
     color: var(--text);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     font-size: 14px;
     display: flex;
     align-items: center;
@@ -190,14 +177,12 @@
     position: absolute;
     top: 10px;
     right: 10px;
-    background: rgba(18, 18, 22, 0.88);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(18, 18, 22, 0.92);
     color: var(--text);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 18px;
     padding: 6px 14px;
-    font-family: "EB Garamond", Georgia, serif;
+    font-family: Georgia, serif;
     font-size: 14px;
     cursor: pointer;
     display: none;
@@ -210,14 +195,12 @@
     bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(15, 15, 18, 0.9);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(15, 15, 18, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 20px;
     padding: 6px 15px;
-    font-family: "EB Garamond", Georgia, serif;
-    font-size: 14.5px;
+    font-family: Georgia, serif;
+    font-size: 14px;
     color: #fff;
     white-space: nowrap;
     display: none;
@@ -238,18 +221,18 @@
     gap: 14px;
   }
   .gm-block {
-    font-size: 17px;
+    font-size: 16.5px;
     line-height: 1.52;
     color: #e8e4da;
     animation: fadeIn 0.25s ease;
   }
   .gm-date {
-    font-size: 16px;
+    font-size: 15.5px;
     color: #d0ccc2;
     margin-bottom: 4px;
   }
   .gm-score {
-    font-size: 16px;
+    font-size: 15.5px;
     color: var(--gold);
     margin-bottom: 10px;
     font-weight: 500;
@@ -258,7 +241,7 @@
     align-self: flex-end;
     background: var(--gold-bubble);
     color: #111111;
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 500;
     padding: 11px 16px;
     border-radius: 16px 16px 4px 16px;
@@ -270,7 +253,7 @@
   .thinking {
     font-style: italic;
     color: var(--muted);
-    font-size: 16px;
+    font-size: 15.5px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -288,11 +271,11 @@
   .dots span:nth-child(3) { animation-delay: 0.4s; opacity: 0.5; }
 
   .ai-strike {
-    background: rgba(165, 38, 38, 0.18);
+    background: rgba(165, 38, 38, 0.2);
     border-left: 3px solid #e74c3c;
     padding: 8px 12px;
     border-radius: 4px;
-    font-size: 15px;
+    font-size: 14.5px;
     color: #f5b7b1;
   }
 
@@ -315,7 +298,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4px 18px;
-    font-size: 15.5px;
+    font-size: 15px;
   }
   .stat-item {
     display: flex;
@@ -338,8 +321,8 @@
     border: 1px solid var(--border);
     border-radius: 11px;
     padding: 11px 14px;
-    font-family: "EB Garamond", Georgia, serif;
-    font-size: 16.5px;
+    font-family: Georgia, serif;
+    font-size: 16px;
     cursor: pointer;
     transition: background 0.15s;
   }
@@ -352,7 +335,7 @@
     align-items: center;
     gap: 8px;
     background: #1a1a1f;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 24px;
     padding: 4px 5px 4px 15px;
   }
@@ -361,7 +344,7 @@
     background: transparent;
     border: none;
     color: var(--text);
-    font-family: "EB Garamond", Georgia, serif;
+    font-family: Georgia, serif;
     font-size: 16px;
     outline: none;
   }
@@ -397,7 +380,7 @@
 <body>
 
 <div class="app">
-  <!-- TOP INTERACTIVE WORLD MAP -->
+  <!-- TOP INTERACTIVE EUROPEAN MAP -->
   <div class="map-stage">
     <!-- Floating Country Pill (Top-Left) -->
     <div id="country-pill" class="country-pill">
@@ -416,7 +399,7 @@
         <button id="dock-toggle" class="round-btn" title="Toggle Panel" onclick="toggleDock()">⌄</button>
       </div>
       <div class="map-row-btns" style="justify-content:flex-end;">
-        <button class="round-btn" title="Center on Europe" onclick="focusRegion([14, 51], 4.2)">⌂</button>
+        <button class="round-btn" title="Center Map" onclick="resetCamera()">⌂</button>
         <button class="round-btn" title="Reset Campaign" onclick="resetGame()">↺</button>
       </div>
     </div>
@@ -424,8 +407,19 @@
     <!-- Cutscene Skip Button -->
     <button id="skip-btn" class="skip-btn" onclick="skipCutscene()">Skip</button>
 
-    <!-- SVG World Map -->
-    <svg id="world-svg"></svg>
+    <!-- Pure Built-In Vector Map (Zero External Network Dependencies) -->
+    <svg id="world-svg" viewBox="120 40 680 390">
+      <defs>
+        <marker id="red-arrow" viewBox="0 -5 10 10" refX="7" refY="0" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,-5L10,0L0,5" fill="#d63031"/>
+        </marker>
+      </defs>
+      <g id="camera-group">
+        <g id="land-layer"></g>
+        <g id="arrow-layer"></g>
+        <g id="badge-layer"></g>
+      </g>
+    </svg>
 
     <!-- Bottom Cutscene Pill -->
     <div id="cutscene-banner" class="cutscene-banner"></div>
@@ -461,28 +455,88 @@
 </div>
 
 <script>
-// ===== ISO NUMERIC CODES -> NATION METADATA =====
+// ===== BUILT-IN EUROPEAN & MEDITERRANEAN GEOGRAPHY =====
 const NATIONS = {
-  276: { id: "germany", name: "GERMANY", label: "Germany", coords: [10.4, 51.1], str: 85, color: "#b33939", borders: [616, 208, 528, 56, 250, 203, 40] },
-  616: { id: "poland",  name: "POLAND",  label: "Poland",  coords: [19.4, 52.0], str: 30, color: "#78b18d", borders: [276, 643, 440, 203, 703, 642] },
-  250: { id: "france",  name: "FRANCE",  label: "France",  coords: [2.4, 46.7],  str: 60, color: "#6ab04c", borders: [276, 56, 380, 724, 826] },
-  826: { id: "uk",      name: "UNITED KINGDOM", label: "United Kingdom", coords: [-2.2, 53.5], str: 65, color: "#5c6bc0", borders: [250, 528, 578] },
-  380: { id: "italy",   name: "ITALY",   label: "Italy",   coords: [12.5, 42.8], str: 45, color: "#e58e26", borders: [250, 40, 705, 191] },
-  208: { id: "denmark", name: "DENMARK", label: "Denmark", coords: [9.5, 56.1],  str: 10, color: "#e1b12c", borders: [276, 578, 752] },
-  578: { id: "norway",  name: "NORWAY",  label: "Norway",  coords: [8.5, 61.5],  str: 15, color: "#78e08f", borders: [208, 752, 246, 826] },
-  752: { id: "sweden",  name: "SWEDEN",  label: "Sweden",  coords: [15.5, 62.5], str: 25, color: "#60a3bc", borders: [208, 578, 246] },
-  246: { id: "finland", name: "FINLAND", label: "Finland", coords: [26.0, 62.5], str: 20, color: "#cf6a87", borders: [578, 752, 643] },
-  528: { id: "netherlands", name: "NETHERLANDS", label: "Netherlands", coords: [5.3, 52.3], str: 15, color: "#48dbfb", borders: [276, 56, 826] },
-  56:  { id: "belgium", name: "BELGIUM", label: "Belgium", coords: [4.5, 50.6],  str: 18, color: "#54a0ff", borders: [276, 528, 250] },
-  428: { id: "latvia",  name: "LATVIA",  label: "Latvia",  coords: [24.8, 56.9], str: 10, color: "#9b89b3", borders: [440, 233, 643] },
-  440: { id: "lithuania", name: "LITHUANIA", label: "Lithuania", coords: [23.9, 55.3], str: 10, color: "#d4a359", borders: [616, 428, 643] },
-  348: { id: "hungary", name: "HUNGARY", label: "Hungary", coords: [19.4, 47.2], str: 25, color: "#8395a7", borders: [40, 703, 642, 688] },
-  642: { id: "romania", name: "ROMANIA", label: "Romania", coords: [25.0, 45.9], str: 30, color: "#d980fa", borders: [348, 616, 643, 100] },
-  724: { id: "spain",   name: "SPAIN",   label: "Spain",   coords: [-3.7, 40.3], str: 30, color: "#8e5d7e", borders: [250, 620] },
-  620: { id: "portugal",name: "PORTUGAL",label: "Portugal",coords: [-8.0, 39.6], str: 20, color: "#7bed9f", borders: [724] },
-  643: { id: "ussr",    name: "SOVIET UNION", label: "Soviet Union", coords: [38.0, 55.5], str: 80, color: "#cd843b", borders: [616, 246, 428, 440, 642] },
-  840: { id: "usa",     name: "UNITED STATES", label: "United States", coords: [-98.0, 39.5], str: 20, color: "#70a1ff", borders: [124] },
-  124: { id: "canada",  name: "CANADA",  label: "Canada",  coords: [-106.0, 56.0], str: 15, color: "#a4b0be", borders: [840] }
+  germany: {
+    name: "GERMANY", label: "Germany", x: 400, y: 215, str: 85, color: "#b33939",
+    path: "M350,185 L385,172 L425,175 L465,170 L460,210 L445,235 L425,250 L375,252 L352,230 Z",
+    borders: ["poland", "denmark", "benelux", "france", "hungary"]
+  },
+  poland: {
+    name: "POLAND", label: "Poland", x: 505, y: 205, str: 30, color: "#78b18d",
+    path: "M465,170 L535,165 L555,205 L535,245 L465,245 L445,235 L460,210 Z",
+    borders: ["germany", "ussr", "latvia", "hungary", "romania"]
+  },
+  france: {
+    name: "FRANCE", label: "France", x: 280, y: 265, str: 60, color: "#6ab04c",
+    path: "M225,235 L315,220 L352,230 L355,285 L315,315 L245,305 L235,265 Z",
+    borders: ["germany", "benelux", "italy", "spain", "uk"]
+  },
+  uk: {
+    name: "UNITED KINGDOM", label: "United Kingdom", x: 235, y: 175, str: 65, color: "#5c6bc0",
+    path: "M215,125 L248,132 L262,188 L215,202 L205,175 L222,155 Z",
+    borders: ["france", "benelux", "norway"]
+  },
+  ireland: {
+    name: "IRELAND", label: "Ireland", x: 182, y: 175, str: 10, color: "#e58e26",
+    path: "M170,158 L195,155 L196,192 L168,192 Z",
+    borders: ["uk"]
+  },
+  benelux: {
+    name: "BENELUX", label: "Benelux", x: 328, y: 205, str: 20, color: "#48dbfb",
+    path: "M315,192 L350,185 L352,230 L315,220 Z",
+    borders: ["germany", "france", "uk"]
+  },
+  denmark: {
+    name: "DENMARK", label: "Denmark", x: 382, y: 148, str: 10, color: "#e1b12c",
+    path: "M370,132 L396,132 L398,168 L372,168 Z",
+    borders: ["germany", "norway", "sweden"]
+  },
+  norway: {
+    name: "NORWAY", label: "Norway", x: 375, y: 92, str: 15, color: "#78e08f",
+    path: "M355,55 L415,48 L405,115 L362,122 L350,95 Z",
+    borders: ["denmark", "sweden", "finland", "uk"]
+  },
+  sweden: {
+    name: "SWEDEN", label: "Sweden", x: 432, y: 98, str: 25, color: "#60a3bc",
+    path: "M415,48 L465,52 L458,135 L412,135 L405,115 Z",
+    borders: ["denmark", "norway", "finland"]
+  },
+  finland: {
+    name: "FINLAND", label: "Finland", x: 500, y: 92, str: 20, color: "#cf6a87",
+    path: "M465,52 L532,55 L535,125 L472,125 Z",
+    borders: ["norway", "sweden", "ussr"]
+  },
+  latvia: {
+    name: "LATVIA", label: "Latvia", x: 515, y: 148, str: 10, color: "#9b89b3",
+    path: "M482,132 L542,132 L542,165 L482,165 Z",
+    borders: ["poland", "ussr"]
+  },
+  italy: {
+    name: "ITALY", label: "Italy", x: 385, y: 315, str: 45, color: "#e58e26",
+    path: "M355,275 L395,272 L435,345 L412,368 L372,315 Z",
+    borders: ["france", "hungary"]
+  },
+  hungary: {
+    name: "HUNGARY", label: "Hungary", x: 455, y: 268, str: 25, color: "#8395a7",
+    path: "M425,250 L488,248 L492,285 L425,285 Z",
+    borders: ["germany", "poland", "italy", "romania"]
+  },
+  romania: {
+    name: "ROMANIA", label: "Romania", x: 530, y: 272, str: 30, color: "#d980fa",
+    path: "M488,248 L565,248 L568,295 L492,285 Z",
+    borders: ["poland", "hungary", "ussr"]
+  },
+  spain: {
+    name: "SPAIN", label: "Spain", x: 205, y: 335, str: 30, color: "#8e5d7e",
+    path: "M165,305 L255,308 L248,375 L168,372 Z",
+    borders: ["france"]
+  },
+  ussr: {
+    name: "SOVIET UNION", label: "Soviet Union", x: 655, y: 185, str: 80, color: "#cd843b",
+    path: "M535,55 L780,55 L780,315 L568,295 L535,245 L555,205 L535,165 Z",
+    borders: ["poland", "finland", "latvia", "romania"]
+  }
 };
 
 const MONTHS = [
@@ -499,14 +553,15 @@ let state = {
   army: 85,
   industry: 65,
   morale: 80,
-  owned: [276],
-  atWar: [616],
+  owned: ["germany"],
+  atWar: ["poland"],
   allies: []
 };
 
-let selectedIso = null;
+let selectedId = null;
 let cutsceneTimer = null;
 let activeCutsceneFinish = null;
+let cam = { x: 0, y: 0, k: 1 };
 
 // ===== SCRIPTED SCENARIOS WITH MULTI-STEP CUTSCENES =====
 const SCENARIOS = [
@@ -521,19 +576,19 @@ const SCENARIOS = [
         steps: [
           {
             banner: "Poland → Germany · 1/3",
-            focus: [16.5, 51.8], zoom: 5.0,
-            arrow: [276, 616], casualty: { iso: 276, val: "-3" },
-            conquer: [616]
+            focus: { x: -45, y: 10, k: 1.25 },
+            arrow: ["germany", "poland"], casualty: { id: "germany", val: "-3" },
+            conquer: ["poland"]
           },
           {
             banner: "⚔️ You are now at war with United Kingdom · 2/3",
-            focus: [2.0, 53.0], zoom: 4.5,
-            declareWar: [826]
+            focus: { x: 85, y: 25, k: 1.25 },
+            declareWar: ["uk"]
           },
           {
             banner: "⚔️ You are now at war with France · 3/3",
-            focus: [5.0, 48.0], zoom: 4.5,
-            declareWar: [250]
+            focus: { x: 65, y: -15, k: 1.25 },
+            declareWar: ["france"]
           }
         ]
       },
@@ -544,7 +599,7 @@ const SCENARIOS = [
         effect: { army: +3, industry: +2, morale: +1 },
         risk: 1,
         steps: [
-          { banner: "Western Wall Fortified · 1/1", focus: [8.0, 50.0], zoom: 4.8 }
+          { banner: "Western Wall Fortified · 1/1", focus: { x: 35, y: 0, k: 1.2 } }
         ]
       },
       {
@@ -554,7 +609,7 @@ const SCENARIOS = [
         effect: { morale: -4, industry: +2 },
         risk: 2,
         steps: [
-          { banner: "Britain Rejects Ultimatum · 1/1", focus: [2.0, 52.5], zoom: 4.5, declareWar: [826, 250] }
+          { banner: "Britain Rejects Ultimatum · 1/1", focus: { x: 75, y: 15, k: 1.2 }, declareWar: ["uk", "france"] }
         ]
       }
     ]
@@ -570,15 +625,15 @@ const SCENARIOS = [
         steps: [
           {
             banner: "Denmark → Germany · 1/2",
-            focus: [10.0, 56.0], zoom: 4.5,
-            arrow: [276, 208], casualty: { iso: 276, val: "-2" },
-            conquer: [208]
+            focus: { x: 20, y: 45, k: 1.25 },
+            arrow: ["germany", "denmark"], casualty: { id: "germany", val: "-2" },
+            conquer: ["denmark"]
           },
           {
             banner: "German troops seize major ports · 2/2",
-            focus: [11.0, 61.5], zoom: 4.3,
-            arrow: [208, 578],
-            conquer: [578]
+            focus: { x: 20, y: 75, k: 1.25 },
+            arrow: ["denmark", "norway"],
+            conquer: ["norway"]
           }
         ]
       },
@@ -589,7 +644,7 @@ const SCENARIOS = [
         effect: { army: +4, industry: +2 },
         risk: 1,
         steps: [
-          { banner: "Armored Corps Redeploy West · 1/1", focus: [8.0, 50.5], zoom: 4.8 }
+          { banner: "Armored Corps Redeploy West · 1/1", focus: { x: 35, y: 0, k: 1.2 } }
         ]
       },
       {
@@ -599,7 +654,7 @@ const SCENARIOS = [
         effect: { morale: -3, industry: +3 },
         risk: 2,
         steps: [
-          { banner: "Allies Reject Armistice · 1/1", focus: [4.0, 49.0], zoom: 4.5 }
+          { banner: "Allies Reject Armistice · 1/1", focus: { x: 60, y: -15, k: 1.2 } }
         ]
       }
     ]
@@ -609,21 +664,21 @@ const SCENARIOS = [
       {
         label: "Launch invasion through the Ardennes",
         score: 5, verdict: "Decisive",
-        narrative: "Bypassing the Maginot Line entirely, your panzer spearheads slice through Belgium, the Netherlands, and the Ardennes forest, trapping Allied armies against the Channel coast!",
+        narrative: "Bypassing the Maginot Line entirely, your panzer spearheads slice through Benelux and the Ardennes forest, trapping Allied armies against the Channel coast!",
         effect: { army: -6, industry: +10, morale: +8 },
         risk: 4,
         steps: [
           {
-            banner: "Low Countries → Germany · 1/2",
-            focus: [5.5, 51.0], zoom: 5.0,
-            arrow: [276, 56],
-            conquer: [528, 56]
+            banner: "Benelux → Germany · 1/2",
+            focus: { x: 50, y: 10, k: 1.3 },
+            arrow: ["germany", "benelux"],
+            conquer: ["benelux"]
           },
           {
             banner: "Paris Falls to German Forces · 2/2",
-            focus: [3.5, 48.0], zoom: 4.6,
-            arrow: [56, 250],
-            conquer: [250]
+            focus: { x: 70, y: -20, k: 1.25 },
+            arrow: ["benelux", "france"],
+            conquer: ["france"]
           }
         ]
       },
@@ -634,7 +689,7 @@ const SCENARIOS = [
         effect: { industry: +6, army: +2 },
         risk: 1,
         steps: [
-          { banner: "Soviet Trade Pact Expanded · 1/1", focus: [26.0, 53.0], zoom: 3.8 }
+          { banner: "Soviet Trade Pact Expanded · 1/1", focus: { x: -80, y: 15, k: 1.1 } }
         ]
       },
       {
@@ -644,7 +699,7 @@ const SCENARIOS = [
         effect: { army: -2, industry: +4, morale: +3 },
         risk: 2,
         steps: [
-          { banner: "Northern Norway Secured · 1/1", focus: [12.0, 63.0], zoom: 4.2, conquer: [578] }
+          { banner: "Northern Norway Secured · 1/1", focus: { x: 20, y: 75, k: 1.25 }, conquer: ["norway"] }
         ]
       }
     ]
@@ -670,182 +725,110 @@ const AI_COUNTERATTACKS = [
   }
 ];
 
-// ===== D3 WORLD MAP SETUP =====
-const svg = d3.select("#world-svg");
-const mapGroup = svg.append("g").attr("id", "map-g");
-const landLayer = mapGroup.append("g");
-const arrowLayer = mapGroup.append("g");
-const badgeLayer = mapGroup.append("g");
-
-const defs = svg.append("defs");
-defs.append("marker")
-  .attr("id", "red-arrow")
-  .attr("viewBox", "0 -5 10 10")
-  .attr("refX", 7)
-  .attr("refY", 0)
-  .attr("markerWidth", 6)
-  .attr("markerHeight", 6)
-  .attr("orient", "auto")
-  .append("path")
-  .attr("d", "M0,-5L10,0L0,5")
-  .attr("fill", "#d63031");
-
-let projection, pathGen, zoomBehavior;
-let worldFeatures = [];
-
-async function initMap() {
-  const width = document.querySelector(".map-stage").clientWidth || 420;
-  const height = document.querySelector(".map-stage").clientHeight || 260;
-  svg.attr("viewBox", `0 0 ${width} ${height}`);
-
-  projection = d3.geoMercator()
-    .center([14, 51])
-    .scale(width * 1.15)
-    .translate([width / 2, height / 2]);
-
-  pathGen = d3.geoPath().projection(projection);
-
-  zoomBehavior = d3.zoom()
-    .scaleExtent([0.6, 8])
-    .on("zoom", (event) => {
-      mapGroup.attr("transform", event.transform);
-    });
-
-  svg.call(zoomBehavior);
-
-  try {
-    const res = await fetch("https://jsdelivr.net");
-    const topo = await res.json();
-    worldFeatures = topojson.feature(topo, topo.objects.countries).features;
-    renderMap();
-  } catch (err) {
-    const banner = document.getElementById("cutscene-banner");
-    banner.textContent = "Map data offline — check internet connection";
-    banner.style.display = "flex";
-  }
+// ===== CAMERA PAN & ZOOM (ZERO DEPENDENCIES) =====
+function applyCamera() {
+  const g = document.getElementById("camera-group");
+  if (g) g.setAttribute("transform", `translate(${cam.x}, ${cam.y}) scale(${cam.k})`);
 }
 
-function focusRegion(lonLat, scale = 4.2) {
-  if (!projection || !zoomBehavior) return;
-  const width = document.querySelector(".map-stage").clientWidth || 420;
-  const height = document.querySelector(".map-stage").clientHeight || 260;
-  const [px, py] = projection(lonLat);
-  const k = scale / 3.4;
-  const tx = width / 2 - px * k;
-  const ty = height / 2 - py * k;
-
-  svg.transition()
-    .duration(650)
-    .call(zoomBehavior.transform, d3.zoomIdentity.translate(tx, ty).scale(k));
+function resetCamera() {
+  cam = { x: 0, y: 0, k: 1 };
+  applyCamera();
 }
 
+function initTouchPanZoom() {
+  const svg = document.getElementById("world-svg");
+  let dragging = false;
+  let lastX = 0, lastY = 0;
+
+  svg.addEventListener("pointerdown", e => {
+    if (e.target.classList.contains("land")) return;
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+
+  window.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    cam.x += (e.clientX - lastX);
+    cam.y += (e.clientY - lastY);
+    lastX = e.clientX;
+    lastY = e.clientY;
+    applyCamera();
+  });
+
+  window.addEventListener("pointerup", () => { dragging = false; });
+}
+
+// ===== RENDER VECTOR MAP =====
 function renderMap(casualtyBadge = null) {
-  landLayer.selectAll("path")
-    .data(worldFeatures)
-    .join("path")
-    .attr("d", pathGen)
-    .attr("class", d => {
-      const id = Number(d.id);
-      let cls = "land";
-      if (state.owned.includes(id)) cls += " axis-border";
-      else if (state.atWar.includes(id)) cls += " war-border";
-      else if (state.allies.includes(id)) cls += " ally-border";
-      if (selectedIso === id) cls += " selected-border";
-      return cls;
-    })
-    .attr("fill", d => {
-      const id = Number(d.id);
-      if (state.owned.includes(id)) return "#b33939";
-      if (NATIONS[id]) return NATIONS[id].color;
-      return "#525866";
-    })
-    .on("click", (event, d) => {
-      event.stopPropagation();
-      const id = Number(d.id);
-      if (NATIONS[id]) selectNation(id);
-    });
+  const landLayer = document.getElementById("land-layer");
+  const badgeLayer = document.getElementById("badge-layer");
+  let landHtml = "";
+  let badgeHtml = "";
 
-  // Render Nation Labels + Strength Circles
-  badgeLayer.selectAll("*").remove();
+  Object.entries(NATIONS).forEach(([id, n]) => {
+    const isOwned = state.owned.includes(id);
+    const isWar = state.atWar.includes(id);
+    const isAlly = state.allies.includes(id);
 
-  Object.entries(NATIONS).forEach(([isoStr, n]) => {
-    const iso = Number(isoStr);
-    const [x, y] = projection(n.coords);
-    const isOwned = state.owned.includes(iso);
-    const isWar = state.atWar.includes(iso);
-    const isAlly = state.allies.includes(iso);
+    let cls = "land";
+    if (isOwned) cls += " axis-border";
+    else if (isWar) cls += " war-border";
+    else if (isAlly) cls += " ally-border";
+    if (selectedId === id) cls += " selected-border";
 
-    const g = badgeLayer.append("g").attr("transform", `translate(${x}, ${y})`).style("pointer-events", "none");
+    const fill = isOwned ? "#b33939" : n.color;
+    landHtml += `<path id="land-${id}" class="${cls}" d="${n.path}" fill="${fill}" onclick="selectNation('${id}', event)"></path>`;
 
-    g.append("text")
-      .attr("y", 11)
-      .attr("text-anchor", "middle")
-      .attr("font-family", "Georgia, serif")
-      .attr("font-size", iso === 276 ? "7.5px" : "6.5px")
-      .attr("font-weight", "bold")
-      .attr("fill", "#ffffff")
-      .attr("stroke", "#000000")
-      .attr("stroke-width", "1.6px")
-      .attr("paint-order", "stroke")
-      .text(n.name);
+    // Country Name Label
+    badgeHtml += `<text x="${n.x}" y="${n.y + 18}" text-anchor="middle" font-family="Georgia, serif" font-size="${id === 'germany' ? 11 : 9.5}" font-weight="bold" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke" pointer-events="none">${n.name}</text>`;
 
-    if (!isOwned || iso === 276) {
-      const val = iso === 276 ? state.army : n.str;
-      g.append("circle")
-        .attr("r", 6.5)
-        .attr("fill", "#1a1a20")
-        .attr("stroke", isWar ? "#ff4757" : isAlly ? "#2ed573" : "#d4af37")
-        .attr("stroke-width", 1.1);
-
-      g.append("text")
-        .attr("y", 2.3)
-        .attr("text-anchor", "middle")
-        .attr("font-family", "sans-serif")
-        .attr("font-size", "6px")
-        .attr("font-weight", "bold")
-        .attr("fill", "#ffffff")
-        .text(val);
-
-      if (iso === 276) {
-        g.append("circle").attr("cx", 6.5).attr("cy", -5.5).attr("r", 3.5).attr("fill", "#b89428");
+    // Strength Circle Badge
+    if (!isOwned || id === "germany") {
+      const val = id === "germany" ? state.army : n.str;
+      const strokeCol = isWar ? "#ff4757" : isAlly ? "#2ed573" : "#d4af37";
+      badgeHtml += `
+        <g transform="translate(${n.x}, ${n.y})" pointer-events="none">
+          <circle r="11" fill="#18181e" stroke="${strokeCol}" stroke-width="1.8"></circle>
+          <text y="3.5" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="bold" fill="#fff">${val}</text>
+      `;
+      if (id === "germany") {
+        badgeHtml += `<circle cx="10" cy="-9" r="5" fill="#b89428"></circle>`;
       } else if (isWar) {
-        g.append("circle").attr("cx", 6.5).attr("cy", -5.5).attr("r", 3.5).attr("fill", "#c0392b");
-        g.append("text").attr("x", 6.5).attr("y", -3.8).attr("text-anchor", "middle").attr("font-size", "4.5px").attr("fill", "#fff").text("⚔");
+        badgeHtml += `<circle cx="10" cy="-9" r="5.5" fill="#c0392b"></circle><text x="10" y="-6.5" text-anchor="middle" font-size="7" fill="#fff">⚔</text>`;
       } else if (isAlly) {
-        g.append("circle").attr("cx", 6.5).attr("cy", -5.5).attr("r", 3.5).attr("fill", "#27ae60");
+        badgeHtml += `<circle cx="10" cy="-9" r="5" fill="#27ae60"></circle>`;
       }
 
-      if (casualtyBadge && casualtyBadge.iso === iso) {
-        g.append("text")
-          .attr("x", 15)
-          .attr("y", -4)
-          .attr("font-family", "sans-serif")
-          .attr("font-size", "7px")
-          .attr("font-weight", "bold")
-          .attr("fill", "#ff6b6b")
-          .attr("stroke", "#000")
-          .attr("stroke-width", "1.2px")
-          .attr("paint-order", "stroke")
-          .text(casualtyBadge.val);
+      if (casualtyBadge && casualtyBadge.id === id) {
+        badgeHtml += `<text x="22" y="-5" font-family="-apple-system, sans-serif" font-size="12" font-weight="bold" fill="#ff6b6b" stroke="#000" stroke-width="2" paint-order="stroke">${casualtyBadge.val}</text>`;
       }
+      badgeHtml += `</g>`;
     }
   });
+
+  landLayer.innerHTML = landHtml;
+  badgeLayer.innerHTML = badgeHtml;
 }
 
-svg.on("click", () => closeNationPill());
+document.getElementById("world-svg").addEventListener("click", e => {
+  if (!e.target.classList.contains("land")) closeNationPill();
+});
 
 // ===== COUNTRY FLOATING PILL (Attack / Ally / Trade) =====
-function selectNation(iso) {
-  selectedIso = iso;
-  const n = NATIONS[iso];
+function selectNation(id, event) {
+  if (event) event.stopPropagation();
+  selectedId = id;
+  const n = NATIONS[id];
   const pill = document.getElementById("country-pill");
   const dot = document.getElementById("pill-dot");
   const label = document.getElementById("pill-label");
   const btns = document.getElementById("pill-btns");
 
-  const isOwned = state.owned.includes(iso);
-  const isWar = state.atWar.includes(iso);
-  const isAlly = state.allies.includes(iso);
+  const isOwned = state.owned.includes(id);
+  const isWar = state.atWar.includes(id);
+  const isAlly = state.allies.includes(id);
 
   pill.style.display = "flex";
   dot.style.background = isOwned ? "#d4af37" : isWar ? "#ff4757" : isAlly ? "#2ed573" : "#95a5a6";
@@ -857,33 +840,33 @@ function selectNation(iso) {
     btns.innerHTML = `<button class="pill-btn" onclick="closeNationPill()">Close</button>`;
   } else {
     btns.innerHTML = `
-      <button class="pill-btn" onclick="handleMapAction('attack', ${iso})">Attack</button>
-      <button class="pill-btn" onclick="handleMapAction('ally', ${iso})">Ally</button>
-      <button class="pill-btn" onclick="handleMapAction('trade', ${iso})">Trade</button>
+      <button class="pill-btn" onclick="handleMapAction('attack', '${id}')">Attack</button>
+      <button class="pill-btn" onclick="handleMapAction('ally', '${id}')">Ally</button>
+      <button class="pill-btn" onclick="handleMapAction('trade', '${id}')">Trade</button>
     `;
   }
   renderMap();
 }
 
 function closeNationPill() {
-  selectedIso = null;
+  selectedId = null;
   document.getElementById("country-pill").style.display = "none";
   renderMap();
 }
 
-function canReach(targetIso) {
-  if (state.owned.includes(targetIso)) return false;
-  const borders = NATIONS[targetIso]?.borders || [];
+function canReach(targetId) {
+  if (state.owned.includes(targetId)) return false;
+  const borders = NATIONS[targetId]?.borders || [];
   return borders.some(b => state.owned.includes(b) || state.allies.includes(b));
 }
 
-function handleMapAction(action, iso) {
-  const n = NATIONS[iso];
+function handleMapAction(action, id) {
+  const n = NATIONS[id];
   closeNationPill();
 
   if (action === "attack") {
-    if (!canReach(iso)) {
-      runTurnFlow(`Invade ${n.label}`, 1, "Blocked", `Your divisions have no land or sea corridor to ${n.label} yet. Secure a neighboring country first.`, [{ banner: `${n.label} Out of Reach`, focus: n.coords, zoom: 4.2 }], null, 1);
+    if (!canReach(id)) {
+      runTurnFlow(`Invade ${n.label}`, 1, "Blocked", `Your divisions have no land or sea corridor to ${n.label} yet. Secure a neighboring country first.`, [{ banner: `${n.label} Out of Reach` }], null, 1);
       return;
     }
     const cost = Math.max(2, Math.round(n.str / 8));
@@ -892,7 +875,7 @@ function handleMapAction(action, iso) {
       runTurnFlow(
         `Invade ${n.label}`, 4, "Strong",
         `German panzer and infantry spearheads breach ${n.label}'s frontier defenses, capturing the capital and integrating local industry into the Reich.`,
-        [{ banner: `${n.label} → Germany · 1/1`, focus: n.coords, zoom: 4.5, arrow: [276, iso], casualty: { iso: 276, val: `-${cost}` }, conquer: [iso] }],
+        [{ banner: `${n.label} → Germany · 1/1`, arrow: ["germany", id], casualty: { id: "germany", val: `-${cost}` }, conquer: [id] }],
         { army: -cost, industry: +5, morale: +4 },
         3
       );
@@ -900,22 +883,22 @@ function handleMapAction(action, iso) {
       runTurnFlow(
         `Invade ${n.label}`, 2, "Repulsed",
         `${n.label}'s entrenched forces (Strength ${n.str}) halt your offensive along the border, inflicting heavy losses.`,
-        [{ banner: `Assault on ${n.label} Repulsed · 1/1`, focus: n.coords, zoom: 4.5, arrow: [276, iso], declareWar: [iso] }],
+        [{ banner: `Assault on ${n.label} Repulsed · 1/1`, arrow: ["germany", id], declareWar: [id] }],
         { army: -(cost + 3), morale: -4 },
         4
       );
     }
   } else if (action === "ally") {
-    if (state.atWar.includes(iso)) {
-      runTurnFlow(`Propose alliance to ${n.label}`, 2, "Rejected", `${n.label} is actively at war with Germany and refuses all diplomatic envoys.`, [{ banner: `${n.label} Rejects Pact`, focus: n.coords, zoom: 4.3 }], null, 1);
+    if (state.atWar.includes(id)) {
+      runTurnFlow(`Propose alliance to ${n.label}`, 2, "Rejected", `${n.label} is actively at war with Germany and refuses all diplomatic envoys.`, [{ banner: `${n.label} Rejects Pact` }], null, 1);
     } else {
-      runTurnFlow(`Form alliance with ${n.label}`, 4, "Strong", `${n.label} signs a military cooperation pact with Berlin, securing your flank and strengthening Axis influence.`, [{ banner: `${n.label} Joins Axis Pact`, focus: n.coords, zoom: 4.3, makeAlly: [iso] }], { morale: +3, industry: +3 }, 1);
+      runTurnFlow(`Form alliance with ${n.label}`, 4, "Strong", `${n.label} signs a military cooperation pact with Berlin, securing your flank and strengthening Axis influence.`, [{ banner: `${n.label} Joins Axis Pact`, makeAlly: [id] }], { morale: +3, industry: +3 }, 1);
     }
   } else if (action === "trade") {
-    if (state.atWar.includes(iso)) {
-      runTurnFlow(`Trade offer to ${n.label}`, 1, "Embargoed", `Active hostilities and naval blockades prevent commerce with ${n.label}.`, [{ banner: `Embargo Active · ${n.label}`, focus: n.coords, zoom: 4.3 }], null, 1);
+    if (state.atWar.includes(id)) {
+      runTurnFlow(`Trade offer to ${n.label}`, 1, "Embargoed", `Active hostilities and naval blockades prevent commerce with ${n.label}.`, [{ banner: `Embargo Active · ${n.label}` }], null, 1);
     } else {
-      runTurnFlow(`Expand trade with ${n.label}`, 4, "Productive", `Commercial convoys from ${n.label} deliver vital raw materials to German factories (+5 Industry).`, [{ banner: `Trade Agreement · ${n.label}`, focus: n.coords, zoom: 4.3 }], { industry: +5 }, 1);
+      runTurnFlow(`Expand trade with ${n.label}`, 4, "Productive", `Commercial convoys from ${n.label} deliver vital raw materials to German factories (+5 Industry).`, [{ banner: `Trade Agreement · ${n.label}` }], { industry: +5 }, 1);
     }
   }
 }
@@ -928,28 +911,23 @@ function applyEffect(eff) {
   if (eff.army) state.army = clamp(state.army + eff.army);
   if (eff.industry) state.industry = clamp(state.industry + eff.industry);
   if (eff.morale) state.morale = clamp(state.morale + eff.morale);
-  NATIONS[276].str = state.army;
+  NATIONS.germany.str = state.army;
 
   if (state.army >= 86 && state.industry >= 70) state.rank = "1st";
   else if (state.army < 50 || state.morale < 45) state.rank = "3rd";
   else state.rank = "2nd";
 }
 
-function drawCurvedArrow(fromIso, toIso) {
-  arrowLayer.selectAll("*").remove();
-  if (!fromIso || !toIso || !NATIONS[fromIso] || !NATIONS[toIso]) return;
+function drawCurvedArrow(fromId, toId) {
+  const arrowLayer = document.getElementById("arrow-layer");
+  arrowLayer.innerHTML = "";
+  if (!fromId || !toId || !NATIONS[fromId] || !NATIONS[toId]) return;
 
-  const [x1, y1] = projection(NATIONS[fromIso].coords);
-  const [x2, y2] = projection(NATIONS[toIso].coords);
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2 - 14;
+  const a = NATIONS[fromId], b = NATIONS[toId];
+  const mx = (a.x + b.x) / 2;
+  const my = (a.y + b.y) / 2 - 22;
 
-  arrowLayer.append("path")
-    .attr("d", `M${x1},${y1} Q${mx},${my} ${x2},${y2}`)
-    .attr("fill", "none")
-    .attr("stroke", "#d63031")
-    .attr("stroke-width", 2.2)
-    .attr("marker-end", "url(#red-arrow)");
+  arrowLayer.innerHTML = `<path d="M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}" fill="none" stroke="#d63031" stroke-width="3.5" marker-end="url(#red-arrow)"></path>`;
 }
 
 function applyStepState(step) {
@@ -970,9 +948,12 @@ function applyStepState(step) {
       if (!state.owned.includes(id) && !state.allies.includes(id)) state.allies.push(id);
     });
   }
-  if (step.focus) focusRegion(step.focus, step.zoom || 4.5);
+  if (step.focus) {
+    cam = { x: step.focus.x, y: step.focus.y, k: step.focus.k };
+    applyCamera();
+  }
   if (step.arrow) drawCurvedArrow(step.arrow[0], step.arrow[1]);
-  else arrowLayer.selectAll("*").remove();
+  else document.getElementById("arrow-layer").innerHTML = "";
 
   const banner = document.getElementById("cutscene-banner");
   banner.textContent = step.banner;
@@ -1020,7 +1001,7 @@ function runTurnFlow(playerLabel, score, verdict, narrative, steps, effect, risk
 
     document.getElementById("skip-btn").style.display = "none";
     document.getElementById("map-controls").style.display = "flex";
-    arrowLayer.selectAll("*").remove();
+    document.getElementById("arrow-layer").innerHTML = "";
 
     state.monthIdx++;
     if (isStory) state.turn++;
@@ -1067,7 +1048,7 @@ function runTurnFlow(playerLabel, score, verdict, narrative, steps, effect, risk
     if (stepIdx < steps.length) {
       applyStepState(steps[stepIdx]);
       stepIdx++;
-      cutsceneTimer = setTimeout(playNextStep, 1250);
+      cutsceneTimer = setTimeout(playNextStep, 1200);
     } else {
       activeCutsceneFinish = null;
       finishTurn();
@@ -1086,21 +1067,20 @@ function submitCustomOrder(e) {
   input.value = "";
 
   const lower = text.toLowerCase();
-  const matchedEntry = Object.entries(NATIONS).find(([iso, n]) => Number(iso) !== 276 && lower.includes(n.id));
+  const matchedId = Object.keys(NATIONS).find(k => k !== "germany" && lower.includes(k));
 
-  if (matchedEntry) {
-    const iso = Number(matchedEntry[0]);
-    if (lower.includes("ally") || lower.includes("pact")) return handleMapAction("ally", iso);
-    if (lower.includes("trade")) return handleMapAction("trade", iso);
-    return handleMapAction("attack", iso);
+  if (matchedId) {
+    if (lower.includes("ally") || lower.includes("pact")) return handleMapAction("ally", matchedId);
+    if (lower.includes("trade")) return handleMapAction("trade", matchedId);
+    return handleMapAction("attack", matchedId);
   }
 
   if (lower.includes("tank") || lower.includes("army") || lower.includes("recruit") || lower.includes("mobilize")) {
-    runTurnFlow(text, 4, "Strong", "Armament factories prioritize armored vehicles and fresh infantry divisions, expanding frontline readiness (+5 Army, -2 Industry).", [{ banner: "Divisions Mobilized · 1/1", focus: [12.0, 51.0], zoom: 4.5 }], { army: +5, industry: -2 }, 1);
+    runTurnFlow(text, 4, "Strong", "Armament factories prioritize armored vehicles and fresh infantry divisions, expanding frontline readiness (+5 Army, -2 Industry).", [{ banner: "Divisions Mobilized · 1/1" }], { army: +5, industry: -2 }, 1);
   } else if (lower.includes("industry") || lower.includes("factory") || lower.includes("fortify")) {
-    runTurnFlow(text, 4, "Strong", "Synthetic fuel plants and war factories expand output across Central Europe (+5 Industry).", [{ banner: "War Production Expanded · 1/1", focus: [11.0, 51.0], zoom: 4.5 }], { industry: +5, morale: +1 }, 1);
+    runTurnFlow(text, 4, "Strong", "Synthetic fuel plants and war factories expand output across Central Europe (+5 Industry).", [{ banner: "War Production Expanded · 1/1" }], { industry: +5, morale: +1 }, 1);
   } else {
-    runTurnFlow(text, 3, "Executed", `High Command relays your directive: "${text}". Field commanders adjust logistics and prepare for the next phase of the campaign.`, [{ banner: "Directive Issued · 1/1", focus: [12.0, 51.0], zoom: 4.3 }], { morale: +2, industry: +2 }, 1);
+    runTurnFlow(text, 3, "Executed", `High Command relays your directive: "${text}". Field commanders adjust logistics and prepare for the next phase of the campaign.`, [{ banner: "Directive Issued · 1/1" }], { morale: +2, industry: +2 }, 1);
   }
 }
 
@@ -1135,21 +1115,21 @@ function renderDock() {
         score: 5, verdict: "Bold",
         narrative: "Three massive army groups cross the eastern frontier at dawn, catching Red Army border formations off guard across a thousand-mile front.",
         effect: { army: -12, industry: +14, morale: +8 }, risk: 5,
-        steps: [{ banner: "Soviet Union → Germany · 1/1", focus: [30.0, 54.0], zoom: 3.6, arrow: [616, 643], conquer: [643] }]
+        steps: [{ banner: "Soviet Union → Germany · 1/1", arrow: ["poland", "ussr"], conquer: ["ussr"] }]
       },
       {
         label: "Mobilize reserve Panzer divisions",
         score: 4, verdict: "Strong",
         narrative: "Fresh armored formations roll off assembly lines and reinforce frontline army groups (+5 Army, -2 Industry).",
         effect: { army: +5, industry: -2 }, risk: 1,
-        steps: [{ banner: "Panzer Reserves Mobilized · 1/1", focus: [12.0, 51.0], zoom: 4.5 }]
+        steps: [{ banner: "Panzer Reserves Mobilized · 1/1" }]
       },
       {
         label: "Expand war production across occupied Europe",
         score: 4, verdict: "Strong",
         narrative: "Captured workshops and synthetic fuel refineries boost total Axis industrial capacity (+6 Industry).",
         effect: { industry: +6 }, risk: 1,
-        steps: [{ banner: "Industrial Output Surges · 1/1", focus: [10.0, 50.0], zoom: 4.3 }]
+        steps: [{ banner: "Industrial Output Surges · 1/1" }]
       }
     ];
     sandbox.forEach(c => {
@@ -1171,14 +1151,14 @@ function toggleDock() {
 
 // ===== SAVE / LOAD / RESET =====
 function saveGame() {
-  localStorage.setItem("ww2_commander_editorial_v1", JSON.stringify(state));
+  localStorage.setItem("ww2_commander_offline_v1", JSON.stringify(state));
   const banner = document.getElementById("cutscene-banner");
   banner.textContent = "Campaign Saved";
   banner.style.display = "flex";
 }
 
 function loadGame() {
-  const raw = localStorage.getItem("ww2_commander_editorial_v1");
+  const raw = localStorage.getItem("ww2_commander_offline_v1");
   if (!raw) return;
   state = JSON.parse(raw);
   renderMap();
@@ -1189,15 +1169,14 @@ function loadGame() {
 }
 
 function resetGame() {
-  localStorage.removeItem("ww2_commander_editorial_v1");
+  localStorage.removeItem("ww2_commander_offline_v1");
   location.reload();
 }
 
-// Boot
-window.addEventListener("load", () => {
-  initMap();
-  renderDock();
-});
+// Boot Immediately
+initTouchPanZoom();
+renderMap();
+renderDock();
 </script>
 </body>
 </html>
