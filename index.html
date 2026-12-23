@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>WW2 Commander 1939</title>
+<title>WORLD WAR II</title>
 
 <!-- iOS / Mobile PWA Meta Tags -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="WW2 1939">
+<meta name="apple-mobile-web-app-title" content="World War II">
 <meta name="theme-color" content="#0b0b0d">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23111114'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23d4af37' stroke-width='5'/%3E%3Ctext x='90' y='88' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23d4af37'%3EWW2%3C/text%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='Georgia,serif' font-size='18' letter-spacing='2' fill='%23eceae4'%3E1939%3C/text%3E%3C/svg%3E">
 
@@ -20,7 +20,7 @@
   }
   :root {
     --bg: #0b0b0d;
-    --surface: #141417;
+    --surface: #131316;
     --card: #1d1d22;
     --card-hover: #27272e;
     --gold: #d4af37;
@@ -28,7 +28,7 @@
     --text: #eceae4;
     --muted: #9a968c;
     --border: rgba(255, 255, 255, 0.12);
-    --ocean: #0d1d2e;
+    --ocean: #0c1d2e;
   }
   html, body {
     margin: 0;
@@ -53,14 +53,45 @@
     background: var(--bg);
   }
 
-  /* ===== TOP MAP VIEWPORT ===== */
+  /* ===== TOP HEADER BAR ===== */
+  .top-header {
+    height: 42px;
+    background: #0d0d10;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    flex-shrink: 0;
+  }
+  .header-title {
+    color: var(--gold);
+    font-size: 15px;
+    letter-spacing: 1.6px;
+    font-weight: 500;
+  }
+  .header-icon {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .header-icon:active {
+    color: #fff;
+    border-color: var(--gold);
+  }
+
+  /* ===== MAP VIEWPORT ===== */
   .map-stage {
     position: relative;
     width: 100%;
-    height: 39vh;
-    height: 39dvh;
-    min-height: 245px;
-    background: var(--ocean);
+    height: 36vh;
+    height: 36dvh;
+    min-height: 225px;
+    background: radial-gradient(circle at 50% 45%, #132a40 0%, #091624 100%);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
     overflow: hidden;
@@ -71,28 +102,35 @@
     display: block;
     touch-action: none;
   }
+  #camera-group {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #camera-group.dragging {
+    transition: none;
+  }
   .land {
-    stroke: #14161a;
-    stroke-width: 1.4;
+    stroke: #14171c;
+    stroke-width: 1.05;
     stroke-linejoin: round;
+    stroke-linecap: round;
     cursor: pointer;
-    transition: fill 0.35s ease;
+    transition: fill 0.4s ease;
   }
   .axis-border {
     stroke: #f1c40f;
-    stroke-width: 2.2;
+    stroke-width: 1.7;
   }
   .war-border {
     stroke: #ff4757;
-    stroke-width: 1.8;
+    stroke-width: 1.4;
   }
   .ally-border {
-    stroke: #2ed573;
-    stroke-width: 1.8;
+    stroke: #3498db;
+    stroke-width: 1.6;
   }
   .selected-border {
     stroke: #ffffff !important;
-    stroke-width: 2.8 !important;
+    stroke-width: 2.2 !important;
   }
 
   /* Top-Left Floating Country Action Pill */
@@ -140,7 +178,9 @@
     font-weight: 600;
     cursor: pointer;
   }
-  .pill-btn:active { background: #383842; }
+  .pill-btn:active {
+    background: #383842;
+  }
 
   /* Top-Right Map Utility Stack */
   .map-controls {
@@ -157,20 +197,22 @@
     gap: 6px;
   }
   .round-btn {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: rgba(18, 18, 22, 0.9);
     color: var(--text);
     border: 1px solid rgba(255, 255, 255, 0.18);
-    font-size: 14px;
+    font-size: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
   }
-  .round-btn:active { transform: scale(0.94); }
+  .round-btn:active {
+    transform: scale(0.94);
+  }
 
   /* Top-Right Skip Cutscene Pill */
   .skip-btn {
@@ -192,7 +234,7 @@
   /* Bottom Map Cutscene Banner */
   .cutscene-banner {
     position: absolute;
-    bottom: 12px;
+    bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
     background: rgba(15, 15, 18, 0.92);
@@ -222,7 +264,7 @@
   }
   .gm-block {
     font-size: 16.5px;
-    line-height: 1.52;
+    line-height: 1.54;
     color: #e8e4da;
     animation: fadeIn 0.25s ease;
   }
@@ -237,6 +279,12 @@
     margin-bottom: 10px;
     font-weight: 500;
   }
+  .gm-map-events {
+    margin-top: 10px;
+    color: var(--gold);
+    font-size: 15px;
+    line-height: 1.45;
+  }
   .player-msg {
     align-self: flex-end;
     background: var(--gold-bubble);
@@ -247,7 +295,7 @@
     border-radius: 16px 16px 4px 16px;
     max-width: 82%;
     line-height: 1.35;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     animation: fadeIn 0.2s ease;
   }
   .thinking {
@@ -267,8 +315,13 @@
     margin-right: 3px;
     animation: pulse 1.1s infinite ease-in-out;
   }
-  .dots span:nth-child(2) { animation-delay: 0.2s; }
-  .dots span:nth-child(3) { animation-delay: 0.4s; opacity: 0.5; }
+  .dots span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .dots span:nth-child(3) {
+    animation-delay: 0.4s;
+    opacity: 0.5;
+  }
 
   .ai-strike {
     background: rgba(165, 38, 38, 0.2);
@@ -304,8 +357,13 @@
     display: flex;
     justify-content: space-between;
   }
-  .stat-k { color: var(--muted); }
-  .stat-v { color: var(--text); font-weight: 500; }
+  .stat-k {
+    color: var(--muted);
+  }
+  .stat-v {
+    color: var(--text);
+    font-weight: 500;
+  }
 
   .choices-list {
     display: flex;
@@ -365,28 +423,49 @@
     cursor: pointer;
     flex-shrink: 0;
   }
-  .send-circle:active { background: var(--gold); }
+  .send-circle:active {
+    background: var(--gold);
+  }
 
   @keyframes pulse {
-    0%, 100% { opacity: 0.3; transform: scale(0.85); }
-    50% { opacity: 1; transform: scale(1.1); }
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
   }
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 </style>
 </head>
 <body>
 
 <div class="app">
-  <!-- TOP INTERACTIVE EUROPEAN MAP -->
+  <!-- TOP GOLD TITLE BAR -->
+  <div class="top-header">
+    <button class="header-icon" onclick="focusRegion('world')" title="World View">World</button>
+    <div class="header-title">WORLD WAR II</div>
+    <button class="header-icon" onclick="focusRegion('europe')" title="Europe View">Europe</button>
+  </div>
+
+  <!-- INTERACTIVE GLOBAL VECTOR MAP -->
   <div class="map-stage">
     <!-- Floating Country Pill (Top-Left) -->
     <div id="country-pill" class="country-pill">
       <div class="pill-top">
         <span id="pill-dot" class="pill-dot"></span>
-        <span id="pill-label">France · Strength 60</span>
+        <span id="pill-label">United Kingdom · Strength 65</span>
       </div>
       <div id="pill-btns" class="pill-btns"></div>
     </div>
@@ -399,7 +478,7 @@
         <button id="dock-toggle" class="round-btn" title="Toggle Panel" onclick="toggleDock()">⌄</button>
       </div>
       <div class="map-row-btns" style="justify-content:flex-end;">
-        <button class="round-btn" title="Center Map" onclick="resetCamera()">⌂</button>
+        <button class="round-btn" title="Center Europe" onclick="focusRegion('europe')">⌂</button>
         <button class="round-btn" title="Reset Campaign" onclick="resetGame()">↺</button>
       </div>
     </div>
@@ -407,8 +486,8 @@
     <!-- Cutscene Skip Button -->
     <button id="skip-btn" class="skip-btn" onclick="skipCutscene()">Skip</button>
 
-    <!-- Pure Built-In Vector Map (Zero External Network Dependencies) -->
-    <svg id="world-svg" viewBox="120 40 680 390">
+    <!-- Full Global Map: Americas, Europe, Africa, Middle East, India & Pacific -->
+    <svg id="world-svg" viewBox="0 0 1120 490">
       <defs>
         <marker id="red-arrow" viewBox="0 -5 10 10" refX="7" refY="0" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M0,-5L10,0L0,5" fill="#d63031"/>
@@ -428,9 +507,7 @@
   <!-- NARRATIVE GAME MASTER FEED -->
   <div id="feed" class="feed">
     <div class="gm-block">
-      <div class="gm-date">1 September 1939</div>
-      You have secured your eastern flank with a pact with the Soviet Union, but the threat of a two-front war looms as Britain and France issue their ultimatums.<br><br>
-      What are your first orders, commander?
+      Your armies have crossed into Poland, launching a swift and modern offensive to reclaim lost territories and establish dominance in the East. As the leader of the Reich, you command the most powerful land force in Europe, but your actions risk bringing the British and French into a general conflict.
     </div>
   </div>
 
@@ -455,94 +532,265 @@
 </div>
 
 <script>
-// ===== BUILT-IN EUROPEAN & MEDITERRANEAN GEOGRAPHY =====
+// ===== BUILT-IN GLOBAL GEOGRAPHY (MATCHING ALL 4 SCREEN RECORDINGS) =====
 const NATIONS = {
+  // Americas
+  canada: {
+    name: "CANADA", label: "Canada", x: 145, y: 112, str: 20, color: "#7f8fa6",
+    path: "M65,80 L125,70 L185,78 L215,105 L192,135 L105,138 L74,115 Z",
+    borders: ["usa"]
+  },
+  usa: {
+    name: "USA", label: "United States", x: 148, y: 162, str: 40, color: "#546de5",
+    path: "M74,138 L192,135 L202,168 L172,192 L104,188 L76,162 Z",
+    borders: ["canada"]
+  },
+  brazil: {
+    name: "BRAZIL", label: "Brazil", x: 235, y: 315, str: 20, color: "#3dc1d3",
+    path: "M198,278 L248,284 L276,318 L248,366 L210,356 L192,315 Z",
+    borders: []
+  },
+
+  // Western, Central & Northern Europe
   germany: {
-    name: "GERMANY", label: "Germany", x: 400, y: 215, str: 85, color: "#b33939",
-    path: "M350,185 L385,172 L425,175 L465,170 L460,210 L445,235 L425,250 L375,252 L352,230 Z",
-    borders: ["poland", "denmark", "benelux", "france", "hungary"]
+    name: "GERMANY", label: "Germany", x: 438, y: 175, str: 85, color: "#b33939",
+    path: "M405,155 L420,144 L434,138 L448,142 L462,144 L478,140 L476,154 L468,166 L480,174 L492,178 L484,188 L465,190 L455,198 L438,200 L424,196 L410,195 L404,182 L400,168 Z",
+    borders: ["poland", "denmark", "benelux", "france", "hungary", "switzerland"]
   },
   poland: {
-    name: "POLAND", label: "Poland", x: 505, y: 205, str: 30, color: "#78b18d",
-    path: "M465,170 L535,165 L555,205 L535,245 L465,245 L445,235 L460,210 Z",
-    borders: ["germany", "ussr", "latvia", "hungary", "romania"]
+    name: "POLAND", label: "Poland", x: 512, y: 164, str: 30, color: "#78b18d",
+    path: "M478,140 L496,138 L514,142 L536,138 L552,150 L558,168 L546,186 L526,192 L502,190 L484,188 L492,178 L480,174 L468,166 L476,154 Z",
+    borders: ["germany", "ussr", "lithuania", "hungary", "romania"]
   },
   france: {
-    name: "FRANCE", label: "France", x: 280, y: 265, str: 60, color: "#6ab04c",
-    path: "M225,235 L315,220 L352,230 L355,285 L315,315 L245,305 L235,265 Z",
-    borders: ["germany", "benelux", "italy", "spain", "uk"]
+    name: "FRANCE", label: "France", x: 356, y: 212, str: 60, color: "#6ab04c",
+    path: "M330,185 L350,180 L370,172 L388,174 L402,186 L410,195 L408,210 L400,222 L404,236 L386,244 L368,244 L356,250 L334,244 L338,226 L326,210 L314,202 Z",
+    borders: ["germany", "benelux", "italy", "spain", "switzerland", "uk"]
   },
   uk: {
-    name: "UNITED KINGDOM", label: "United Kingdom", x: 235, y: 175, str: 65, color: "#5c6bc0",
-    path: "M215,125 L248,132 L262,188 L215,202 L205,175 L222,155 Z",
-    borders: ["france", "benelux", "norway"]
+    name: "UNITED KINGDOM", label: "United Kingdom", x: 325, y: 148, str: 65, color: "#5c6bc0",
+    path: "M310,104 L326,100 L330,112 L326,122 L336,132 L342,148 L346,158 L328,164 L308,164 L304,156 L312,150 L306,142 L316,132 L310,122 Z",
+    borders: ["ireland", "france", "benelux", "norway"]
   },
   ireland: {
-    name: "IRELAND", label: "Ireland", x: 182, y: 175, str: 10, color: "#e58e26",
-    path: "M170,158 L195,155 L196,192 L168,192 Z",
+    name: "IRELAND", label: "Ireland", x: 288, y: 142, str: 10, color: "#e58e26",
+    path: "M282,128 L298,125 L300,140 L294,152 L280,154 L276,140 Z",
     borders: ["uk"]
   },
   benelux: {
-    name: "BENELUX", label: "Benelux", x: 328, y: 205, str: 20, color: "#48dbfb",
-    path: "M315,192 L350,185 L352,230 L315,220 Z",
+    name: "BELGIUM", label: "Belgium", x: 392, y: 162, str: 25, color: "#48dbfb",
+    path: "M382,154 L398,146 L410,154 L405,168 L410,182 L402,186 L388,174 L380,164 Z",
     borders: ["germany", "france", "uk"]
   },
+  switzerland: {
+    name: "SWITZERLAND", label: "Switzerland", x: 416, y: 204, str: 25, color: "#a4b0be",
+    path: "M408,198 L424,196 L432,204 L424,212 L410,210 Z",
+    borders: ["germany", "france", "italy"]
+  },
   denmark: {
-    name: "DENMARK", label: "Denmark", x: 382, y: 148, str: 10, color: "#e1b12c",
-    path: "M370,132 L396,132 L398,168 L372,168 Z",
+    name: "DENMARK", label: "Denmark", x: 428, y: 120, str: 10, color: "#e1b12c",
+    path: "M420,108 L434,105 L436,120 L444,124 L442,134 L428,138 L420,130 Z",
     borders: ["germany", "norway", "sweden"]
   },
   norway: {
-    name: "NORWAY", label: "Norway", x: 375, y: 92, str: 15, color: "#78e08f",
-    path: "M355,55 L415,48 L405,115 L362,122 L350,95 Z",
+    name: "NORWAY", label: "Norway", x: 422, y: 78, str: 15, color: "#78e08f",
+    path: "M412,96 L406,84 L412,68 L426,50 L446,34 L470,24 L484,28 L472,40 L452,48 L442,66 L444,86 L434,100 L420,102 Z",
     borders: ["denmark", "sweden", "finland", "uk"]
   },
   sweden: {
-    name: "SWEDEN", label: "Sweden", x: 432, y: 98, str: 25, color: "#60a3bc",
-    path: "M415,48 L465,52 L458,135 L412,135 L405,115 Z",
+    name: "SWEDEN", label: "Sweden", x: 465, y: 82, str: 25, color: "#60a3bc",
+    path: "M444,86 L442,66 L452,48 L472,40 L486,46 L482,68 L486,90 L474,110 L458,116 L450,104 Z",
     borders: ["denmark", "norway", "finland"]
   },
   finland: {
-    name: "FINLAND", label: "Finland", x: 500, y: 92, str: 20, color: "#cf6a87",
-    path: "M465,52 L532,55 L535,125 L472,125 Z",
+    name: "FINLAND", label: "Finland", x: 514, y: 74, str: 20, color: "#cf6a87",
+    path: "M486,46 L502,32 L524,36 L536,56 L544,84 L530,96 L504,96 L496,78 L502,60 Z",
     borders: ["norway", "sweden", "ussr"]
   },
+
+  // Baltic States, Balkans & Southern Europe
+  estonia: {
+    name: "ESTONIA", label: "Estonia", x: 522, y: 104, str: 10, color: "#778beb",
+    path: "M508,98 L534,98 L536,110 L508,110 Z",
+    borders: ["latvia", "ussr"]
+  },
   latvia: {
-    name: "LATVIA", label: "Latvia", x: 515, y: 148, str: 10, color: "#9b89b3",
-    path: "M482,132 L542,132 L542,165 L482,165 Z",
-    borders: ["poland", "ussr"]
+    name: "LATVIA", label: "Latvia", x: 524, y: 118, str: 10, color: "#9b89b3",
+    path: "M506,110 L538,110 L540,124 L506,124 Z",
+    borders: ["estonia", "lithuania", "ussr"]
+  },
+  lithuania: {
+    name: "LITHUANIA", label: "Lithuania", x: 522, y: 132, str: 10, color: "#d4a359",
+    path: "M508,124 L536,124 L536,138 L508,138 Z",
+    borders: ["latvia", "poland", "ussr"]
   },
   italy: {
-    name: "ITALY", label: "Italy", x: 385, y: 315, str: 45, color: "#e58e26",
-    path: "M355,275 L395,272 L435,345 L412,368 L372,315 Z",
-    borders: ["france", "hungary"]
+    name: "ITALY", label: "Italy", x: 432, y: 244, str: 45, color: "#e58e26",
+    path: "M410,210 L424,212 L438,208 L452,210 L446,226 L462,246 L478,264 L472,276 L460,286 L450,282 L456,266 L436,246 L420,228 L404,236 L408,220 Z",
+    borders: ["france", "switzerland", "hungary", "yugoslavia", "libya"]
   },
   hungary: {
-    name: "HUNGARY", label: "Hungary", x: 455, y: 268, str: 25, color: "#8395a7",
-    path: "M425,250 L488,248 L492,285 L425,285 Z",
-    borders: ["germany", "poland", "italy", "romania"]
+    name: "HUNGARY", label: "Hungary", x: 486, y: 210, str: 25, color: "#8395a7",
+    path: "M455,198 L484,188 L502,190 L516,202 L512,220 L484,224 L462,218 L452,210 Z",
+    borders: ["germany", "poland", "italy", "yugoslavia", "romania"]
+  },
+  yugoslavia: {
+    name: "YUGOSLAVIA", label: "Yugoslavia", x: 486, y: 242, str: 30, color: "#63cdda",
+    path: "M462,218 L484,224 L512,220 L518,248 L494,262 L474,252 Z",
+    borders: ["italy", "hungary", "romania", "bulgaria", "greece"]
+  },
+  bulgaria: {
+    name: "BULGARIA", label: "Bulgaria", x: 528, y: 242, str: 20, color: "#e77f67",
+    path: "M512,220 L548,224 L548,250 L518,248 Z",
+    borders: ["romania", "yugoslavia", "greece", "turkey"]
+  },
+  greece: {
+    name: "GREECE", label: "Greece", x: 506, y: 274, str: 20, color: "#54a0ff",
+    path: "M494,262 L518,248 L530,264 L516,288 L498,284 Z",
+    borders: ["yugoslavia", "bulgaria", "turkey"]
   },
   romania: {
-    name: "ROMANIA", label: "Romania", x: 530, y: 272, str: 30, color: "#d980fa",
-    path: "M488,248 L565,248 L568,295 L492,285 Z",
-    borders: ["poland", "hungary", "ussr"]
+    name: "ROMANIA", label: "Romania", x: 538, y: 210, str: 30, color: "#d980fa",
+    path: "M502,190 L526,192 L546,186 L562,202 L556,224 L512,220 L516,202 Z",
+    borders: ["poland", "hungary", "yugoslavia", "bulgaria", "ussr"]
   },
   spain: {
-    name: "SPAIN", label: "Spain", x: 205, y: 335, str: 30, color: "#8e5d7e",
-    path: "M165,305 L255,308 L248,375 L168,372 Z",
-    borders: ["france"]
+    name: "SPAIN", label: "Spain", x: 306, y: 266, str: 30, color: "#8e5d7e",
+    path: "M284,242 L316,240 L348,248 L354,258 L338,278 L326,294 L292,296 L284,284 L286,262 Z",
+    borders: ["france", "portugal"]
   },
+  portugal: {
+    name: "PORTUGAL", label: "Portugal", x: 274, y: 268, str: 20, color: "#7bed9f",
+    path: "M270,246 L284,246 L284,284 L268,284 Z",
+    borders: ["spain"]
+  },
+
+  // USSR, Middle East & India (Matches Video 4)
   ussr: {
-    name: "SOVIET UNION", label: "Soviet Union", x: 655, y: 185, str: 80, color: "#cd843b",
-    path: "M535,55 L780,55 L780,315 L568,295 L535,245 L555,205 L535,165 Z",
-    borders: ["poland", "finland", "latvia", "romania"]
+    name: "USSR", label: "Soviet Union", x: 675, y: 118, str: 65, color: "#cd843b",
+    path: "M524,36 L875,28 L875,182 L755,182 L685,195 L615,215 L556,224 L562,202 L546,186 L558,168 L552,150 L536,138 L538,124 L536,110 L534,98 L530,96 L544,84 L536,56 Z",
+    borders: ["poland", "finland", "estonia", "latvia", "lithuania", "romania", "turkey", "iran", "afghanistan", "sinkiang", "mongolia"]
+  },
+  turkey: {
+    name: "TURKEY", label: "Turkey", x: 582, y: 256, str: 30, color: "#576574",
+    path: "M536,246 L628,242 L634,268 L542,272 Z",
+    borders: ["bulgaria", "greece", "ussr", "syria", "iran"]
+  },
+  syria: {
+    name: "SYRIA", label: "Syria", x: 598, y: 282, str: 10, color: "#6ab04c",
+    path: "M575,270 L632,268 L632,294 L575,294 Z",
+    borders: ["turkey", "egypt", "saudi", "iran"]
+  },
+  iran: {
+    name: "IRAN", label: "Iran", x: 668, y: 274, str: 15, color: "#4cd137",
+    path: "M632,242 L706,245 L712,302 L642,302 L632,268 Z",
+    borders: ["ussr", "turkey", "syria", "afghanistan", "saudi"]
+  },
+  afghanistan: {
+    name: "AFGHANISTAN", label: "Afghanistan", x: 735, y: 265, str: 10, color: "#2ecc71",
+    path: "M706,245 L762,245 L762,288 L712,288 Z",
+    borders: ["ussr", "iran", "india", "sinkiang"]
+  },
+  india: {
+    name: "BRITISH RAJ", label: "British Raj", x: 775, y: 318, str: 25, color: "#e67e22",
+    path: "M732,288 L818,288 L802,368 L758,368 Z",
+    borders: ["afghanistan", "tibet", "indochina"]
+  },
+  saudi: {
+    name: "SAUDI ARABIA", label: "Saudi Arabia", x: 615, y: 332, str: 10, color: "#e1b12c",
+    path: "M582,295 L642,302 L658,356 L596,362 L578,324 Z",
+    borders: ["egypt", "syria", "iran"]
+  },
+
+  // West, North, Central & East Africa (Matches Video 4: Nigeria, Sudan, Egypt, Kenya)
+  westafrica: {
+    name: "FRENCH WEST AFRICA", label: "French West Africa", x: 355, y: 345, str: 10, color: "#6ab04c",
+    path: "M305,315 L412,315 L414,375 L305,375 Z",
+    borders: ["libya", "nigeria"]
+  },
+  nigeria: {
+    name: "NIGERIA", label: "Nigeria", x: 392, y: 392, str: 10, color: "#5c6bc0",
+    path: "M365,375 L418,375 L418,415 L365,415 Z",
+    borders: ["westafrica", "sudan"]
+  },
+  libya: {
+    name: "LIBYA", label: "Libya", x: 455, y: 325, str: 15, color: "#e58e26",
+    path: "M412,298 L492,302 L494,358 L414,354 Z",
+    borders: ["italy", "westafrica", "egypt", "sudan"]
+  },
+  egypt: {
+    name: "EGYPT", label: "Egypt", x: 532, y: 328, str: 15, color: "#e66767",
+    path: "M492,302 L568,302 L572,358 L494,358 Z",
+    borders: ["libya", "syria", "saudi", "sudan"]
+  },
+  sudan: {
+    name: "SUDAN", label: "Sudan", x: 515, y: 382, str: 10, color: "#e66767",
+    path: "M478,358 L552,358 L552,408 L478,408 Z",
+    borders: ["egypt", "libya", "nigeria", "kenya", "ethiopia"]
+  },
+  kenya: {
+    name: "KENYA", label: "Kenya", x: 535, y: 428, str: 10, color: "#5c6bc0",
+    path: "M505,408 L565,408 L565,448 L505,448 Z",
+    borders: ["sudan", "ethiopia", "southafrica"]
+  },
+  ethiopia: {
+    name: "ETHIOPIA", label: "Ethiopia", x: 585, y: 392, str: 10, color: "#e58e26",
+    path: "M552,362 L624,366 L622,414 L552,412 Z",
+    borders: ["sudan", "kenya"]
+  },
+  southafrica: {
+    name: "UNION OF SOUTH AFRICA", label: "South Africa", x: 485, y: 455, str: 15, color: "#78e08f",
+    path: "M445,425 L515,435 L505,475 L452,475 Z",
+    borders: ["kenya"]
+  },
+
+  // East Asia & Pacific (Matches Dutch East Indies -> Japan in Video 4)
+  sinkiang: {
+    name: "SINKIANG", label: "Sinkiang", x: 795, y: 215, str: 10, color: "#54a0ff",
+    path: "M755,182 L835,182 L835,245 L762,245 Z",
+    borders: ["ussr", "afghanistan", "tibet", "mongolia", "china"]
+  },
+  tibet: {
+    name: "TIBET", label: "Tibet", x: 795, y: 266, str: 10, color: "#1dd1a1",
+    path: "M762,245 L835,245 L835,288 L762,288 Z",
+    borders: ["sinkiang", "india", "china"]
+  },
+  mongolia: {
+    name: "MONGOLIA", label: "Mongolia", x: 878, y: 175, str: 10, color: "#487eb0",
+    path: "M835,152 L922,152 L922,195 L835,195 Z",
+    borders: ["ussr", "sinkiang", "china", "japan"]
+  },
+  china: {
+    name: "CHINA", label: "China", x: 882, y: 242, str: 30, color: "#e58e26",
+    path: "M835,195 L932,195 L948,255 L915,295 L835,288 Z",
+    borders: ["sinkiang", "tibet", "mongolia", "indochina", "japan"]
+  },
+  indochina: {
+    name: "INDO-CHINA", label: "French Indo-China", x: 878, y: 318, str: 15, color: "#4a69bd",
+    path: "M835,288 L915,295 L922,342 L868,345 L845,315 Z",
+    borders: ["india", "china", "eastindies", "japan"]
+  },
+  eastindies: {
+    name: "DUTCH EAST INDIES", label: "Dutch East Indies", x: 895, y: 368, str: 15, color: "#e1b12c",
+    path: "M855,350 L945,352 L948,384 L858,382 Z",
+    borders: ["indochina", "japan", "australia"]
+  },
+  japan: {
+    name: "EMPIRE OF JAPAN", label: "Empire of Japan", x: 995, y: 215, str: 65, color: "#6c5ce7",
+    path: "M955,152 L992,148 L1008,185 L1045,175 L1055,215 L1028,262 L995,265 L1002,225 L975,218 L958,185 Z",
+    borders: ["mongolia", "china", "indochina", "eastindies"]
+  },
+  australia: {
+    name: "AUSTRALIA", label: "Australia", x: 965, y: 422, str: 20, color: "#78e08f",
+    path: "M918,394 L996,390 L1018,432 L988,464 L922,456 Z",
+    borders: ["eastindies"]
   }
 };
 
 const MONTHS = [
-  "September 1939", "October 1939", "November 1939", "December 1939",
-  "January 1940", "February 1940", "March 1940", "April 1940",
-  "May 1940", "June 1940", "July 1940", "August 1940"
+  "September 1939", "October 1939", "May 1940", "September 1940",
+  "June 1941", "April 1942", "May 1942", "June 1942",
+  "November 1942", "February 1943", "June 1944", "May 1945"
 ];
 
 // ===== GAME STATE =====
@@ -561,55 +809,45 @@ let state = {
 let selectedId = null;
 let cutsceneTimer = null;
 let activeCutsceneFinish = null;
-let cam = { x: 0, y: 0, k: 1 };
+let cam = { x: -495, y: -155, k: 2.15 };
 
-// ===== SCRIPTED SCENARIOS WITH MULTI-STEP CUTSCENES =====
+// ===== SCRIPTED SCENARIOS (1939 -> 1942 GLOBAL CONQUEST & USSR WAR) =====
 const SCENARIOS = [
   {
     choices: [
       {
-        label: "Launch lightning strike on Poland",
+        label: "Crush Poland with Blitzkrieg tactics",
         score: 4, verdict: "Strong",
-        narrative: "Your armored divisions have shattered the Polish defenses, encircling their main forces near the Vistula. Warsaw has fallen after a brutal bombardment, forcing the Polish leadership into exile. Meanwhile, the Soviet Union has moved into eastern Poland as part of your secret pact.",
-        effect: { army: -3, industry: +3, morale: +5 },
+        narrative: "Your armored spearheads slice through Polish defenses, encircling Warsaw within weeks. Poland capitulates, though Britain and France formally declare war in response to your eastern expansion.",
+        mapSummary: "On the map: Poland falls to Germany.",
+        effect: { army: -2, industry: +3, morale: +4 },
         risk: 2,
         steps: [
-          {
-            banner: "Poland → Germany · 1/3",
-            focus: { x: -45, y: 10, k: 1.25 },
-            arrow: ["germany", "poland"], casualty: { id: "germany", val: "-3" },
-            conquer: ["poland"]
-          },
-          {
-            banner: "⚔️ You are now at war with United Kingdom · 2/3",
-            focus: { x: 85, y: 25, k: 1.25 },
-            declareWar: ["uk"]
-          },
-          {
-            banner: "⚔️ You are now at war with France · 3/3",
-            focus: { x: 65, y: -15, k: 1.25 },
-            declareWar: ["france"]
-          }
+          { banner: "Poland → Germany · 1/3", focus: { x: -780, y: -230, k: 2.65 }, arrow: ["germany", "poland"], conquer: ["poland"] },
+          { banner: "You are now at war with United Kingdom · 2/3", focus: { x: -460, y: -180, k: 2.25 }, declareWar: ["uk"] },
+          { banner: "You are now at war with France · 3/3", focus: { x: -480, y: -220, k: 2.25 }, declareWar: ["france"] }
         ]
       },
       {
-        label: "Fortify the Western Wall",
+        label: "Strengthen the western Siegfried Line",
         score: 3, verdict: "Steady",
-        narrative: "Thousands of engineers reinforce concrete bunkers along the Siegfried Line, deterring an immediate French incursion while your eastern divisions hold the frontier.",
-        effect: { army: +3, industry: +2, morale: +1 },
+        narrative: "Engineers reinforce concrete bunkers along the Rhine, deterring an immediate Allied incursion.",
+        mapSummary: "On the map: Western fortifications reinforced.",
+        effect: { army: +3, industry: +2 },
         risk: 1,
         steps: [
-          { banner: "Western Wall Fortified · 1/1", focus: { x: 35, y: 0, k: 1.2 } }
+          { banner: "Siegfried Line Reinforced · 1/1", focus: { x: -530, y: -200, k: 2.35 } }
         ]
       },
       {
-        label: "Negotiate with the British",
-        score: 2, verdict: "Risky",
-        narrative: "London rejects your diplomatic overtures outright, insisting on an immediate withdrawal from the Polish frontier. High Command grows restless.",
-        effect: { morale: -4, industry: +2 },
+        label: "Propose a peace deal to Britain",
+        score: 2, verdict: "Fair",
+        narrative: "London rejects your diplomatic overtures outright, insisting on a complete withdrawal from Polish territory.",
+        mapSummary: "On the map: Britain and France mobilize against Germany.",
+        effect: { morale: -3, industry: +2 },
         risk: 2,
         steps: [
-          { banner: "Britain Rejects Ultimatum · 1/1", focus: { x: 75, y: 15, k: 1.2 }, declareWar: ["uk", "france"] }
+          { banner: "Britain Rejects Peace Deal · 1/1", focus: { x: -460, y: -180, k: 2.25 }, declareWar: ["uk", "france"] }
         ]
       }
     ]
@@ -617,89 +855,158 @@ const SCENARIOS = [
   {
     choices: [
       {
-        label: "Invade Denmark and Norway",
-        score: 4, verdict: "Strong",
-        narrative: "Your forces have seized Denmark in a single day, securing the Baltic gateways. Paratroopers and naval landings are now capturing key Norwegian ports from Oslo to Narvik, catching the defenders by surprise. This bold move secures Swedish iron ore shipments for your war industry.",
-        effect: { army: -2, industry: +2, morale: +4 },
-        risk: 3,
-        steps: [
-          {
-            banner: "Denmark → Germany · 1/2",
-            focus: { x: 20, y: 45, k: 1.25 },
-            arrow: ["germany", "denmark"], casualty: { id: "germany", val: "-2" },
-            conquer: ["denmark"]
-          },
-          {
-            banner: "German troops seize major ports · 2/2",
-            focus: { x: 20, y: 75, k: 1.25 },
-            arrow: ["denmark", "norway"],
-            conquer: ["norway"]
-          }
-        ]
-      },
-      {
-        label: "Shift divisions to Western Wall",
-        score: 3, verdict: "Prudent",
-        narrative: "Veteran armored corps redeploy west by rail, massing along the Rhine and Belgian frontier ahead of a spring offensive.",
-        effect: { army: +4, industry: +2 },
-        risk: 1,
-        steps: [
-          { banner: "Armored Corps Redeploy West · 1/1", focus: { x: 35, y: 0, k: 1.2 } }
-        ]
-      },
-      {
-        label: "Propose peace to the West",
-        score: 2, verdict: "Weak",
-        narrative: "Allied leaders dismiss your armistice offer as a ruse to buy time, accelerating their own mobilization.",
-        effect: { morale: -3, industry: +3 },
-        risk: 2,
-        steps: [
-          { banner: "Allies Reject Armistice · 1/1", focus: { x: 60, y: -15, k: 1.2 } }
-        ]
-      }
-    ]
-  },
-  {
-    choices: [
-      {
-        label: "Launch invasion through the Ardennes",
+        label: "Shift troops to the west & invade France",
         score: 5, verdict: "Decisive",
-        narrative: "Bypassing the Maginot Line entirely, your panzer spearheads slice through Benelux and the Ardennes forest, trapping Allied armies against the Channel coast!",
-        effect: { army: -6, industry: +10, morale: +8 },
+        narrative: "Bypassing the Maginot Line, your panzer divisions sweep through Belgium and northern France, capturing Paris and forcing French surrender!",
+        mapSummary: "On the map: France falls to Germany.",
+        effect: { army: -5, industry: +9, morale: +15 },
         risk: 4,
         steps: [
-          {
-            banner: "Benelux → Germany · 1/2",
-            focus: { x: 50, y: 10, k: 1.3 },
-            arrow: ["germany", "benelux"],
-            conquer: ["benelux"]
-          },
-          {
-            banner: "Paris Falls to German Forces · 2/2",
-            focus: { x: 70, y: -20, k: 1.25 },
-            arrow: ["benelux", "france"],
-            conquer: ["france"]
-          }
+          { banner: "Paris occupied by German troops · 1/2", focus: { x: -530, y: -275, k: 2.65 }, arrow: ["germany", "france"], casualty: { id: "germany", val: "-5" } },
+          { banner: "France → Germany · 2/2", focus: { x: -530, y: -275, k: 2.65 }, conquer: ["benelux", "france"] }
         ]
       },
       {
-        label: "Expand trade with Soviet Union",
-        score: 3, verdict: "Measured",
-        narrative: "Grain, petroleum, and rare ores flow west from Soviet railheads in exchange for German industrial machinery (+6 Industry).",
-        effect: { industry: +6, army: +2 },
-        risk: 1,
-        steps: [
-          { banner: "Soviet Trade Pact Expanded · 1/1", focus: { x: -80, y: 15, k: 1.1 } }
-        ]
-      },
-      {
-        label: "Complete the conquest of Norway",
+        label: "Execute invasion of Denmark and Norway",
         score: 4, verdict: "Strong",
-        narrative: "Mountain divisions push north through Narvik, driving remaining Allied expeditionary forces back into the North Sea.",
-        effect: { army: -2, industry: +4, morale: +3 },
+        narrative: "Amphibious and airborne landings seize Copenhagen, Oslo, and Narvik, securing northern sea lanes and Swedish iron ore shipments.",
+        mapSummary: "On the map: Denmark and Norway fall to Germany.",
+        effect: { army: -3, industry: +6, morale: +4 },
+        risk: 3,
+        steps: [
+          { banner: "Denmark → Germany · 1/2", focus: { x: -540, y: -135, k: 2.4 }, arrow: ["germany", "denmark"], conquer: ["denmark"] },
+          { banner: "Norway → Germany · 2/2", focus: { x: -535, y: -90, k: 2.3 }, arrow: ["denmark", "norway"], conquer: ["norway"] }
+        ]
+      },
+      {
+        label: "Ally with Italy, Hungary, Romania & Japan",
+        score: 4, verdict: "Strong",
+        narrative: "The Tripartite Pact unites Berlin, Rome, Budapest, Bucharest, and Tokyo into a global Axis alliance.",
+        mapSummary: "On the map: Axis Pact formed across Europe and the Pacific.",
+        effect: { morale: +6, industry: +5 },
         risk: 2,
         steps: [
-          { banner: "Northern Norway Secured · 1/1", focus: { x: 20, y: 75, k: 1.25 }, conquer: ["norway"] }
+          { banner: "Tripartite Pact Signed · 1/1", focus: { x: -640, y: -280, k: 2.25 }, makeAlly: ["italy", "hungary", "romania", "bulgaria", "japan"] }
+        ]
+      }
+    ]
+  },
+  {
+    choices: [
+      {
+        label: "Launch Operation Sea Lion & capture London",
+        score: 5, verdict: "Decisive",
+        narrative: "Your panzers fight through the streets of London after a brutal battle for the capital. With the heart of the Empire captured, the British high command signs an unconditional surrender while Japan seizes the Dutch East Indies!",
+        mapSummary: "On the map: United Kingdom falls to Germany.<br>On the map: Dutch East Indies falls to the Empire of Japan.<br>You rise to 1st in the world.",
+        effect: { army: -14, industry: +20, morale: +10 },
+        risk: 4,
+        steps: [
+          { banner: "United Kingdom → Germany · 1/3", focus: { x: -450, y: -175, k: 2.4 }, arrow: ["france", "uk"], conquer: ["uk"] },
+          { banner: "Dutch East Indies → Empire of Japan · 2/3", focus: { x: -1380, y: -390, k: 1.95 }, arrow: ["japan", "eastindies"], japanTake: ["eastindies", "indochina"], makeAlly: ["japan", "italy"] },
+          { banner: "Peace with United Kingdom · 3/3", focus: { x: -495, y: -165, k: 2.15 } }
+        ]
+      },
+      {
+        label: "Deploy Rommel to North Africa & Turkey",
+        score: 4, verdict: "Strong",
+        narrative: "Axis divisions sweep through Anatolia and across Libya toward the Suez Canal, seizing key Mediterranean chokepoints.",
+        mapSummary: "On the map: Turkey and Egypt fall to Axis forces.",
+        effect: { army: -5, industry: +8, morale: +6 },
+        risk: 3,
+        steps: [
+          { banner: "Turkey → Germany · 1/2", focus: { x: -780, y: -330, k: 2.35 }, arrow: ["bulgaria", "turkey"], conquer: ["turkey"] },
+          { banner: "Egypt → Axis · 2/2", focus: { x: -690, y: -420, k: 2.2 }, arrow: ["libya", "egypt"], conquer: ["libya", "egypt"] }
+        ]
+      },
+      {
+        label: "Launch Operation Barbarossa against USSR",
+        score: 5, verdict: "Bold",
+        narrative: "Three massive army groups cross the eastern frontier at dawn, catching Red Army border formations off guard across a thousand-mile front.",
+        mapSummary: "On the map: Soviet western frontier overrun.",
+        effect: { army: -12, industry: +14, morale: +8 },
+        risk: 5,
+        steps: [
+          { banner: "Soviet Union → Germany · 1/1", focus: { x: -840, y: -165, k: 2.05 }, arrow: ["poland", "ussr"], conquer: ["ussr"] }
+        ]
+      }
+    ]
+  },
+  {
+    choices: [
+      {
+        label: "Annex British colonial territories",
+        score: 5, verdict: "Decisive",
+        narrative: "You formally annex the former British colonies in Africa, the Middle East, and India into the new Greater German Reich. Your administration takes control of the world's most vital sea lanes and resource centers from Cairo to Delhi!",
+        mapSummary: "On the map: India, British Raj, Egypt, Sudan, Kenya, and Nigeria fall to Germany.",
+        effect: { army: -2, industry: +15, morale: +5 },
+        risk: 3,
+        steps: [
+          { banner: "India → Germany · 1/6", focus: { x: -1020, y: -380, k: 2.15 }, arrow: ["iran", "india"], conquer: ["india"] },
+          { banner: "British Raj → Germany · 2/6", focus: { x: -1020, y: -380, k: 2.15 }, conquer: ["syria"] },
+          { banner: "Egypt → Germany · 3/6", focus: { x: -690, y: -410, k: 2.2 }, arrow: ["syria", "egypt"], conquer: ["egypt"] },
+          { banner: "Sudan → Germany · 4/6", focus: { x: -690, y: -480, k: 2.2 }, arrow: ["egypt", "sudan"], conquer: ["sudan"] },
+          { banner: "Kenya → Germany · 5/6", focus: { x: -690, y: -540, k: 2.2 }, arrow: ["sudan", "kenya"], conquer: ["kenya"] },
+          { banner: "Nigeria → Germany · 6/6", focus: { x: -500, y: -480, k: 2.2 }, arrow: ["sudan", "nigeria"], conquer: ["nigeria"] }
+        ]
+      },
+      {
+        label: "Launch Operation Barbarossa",
+        score: 5, verdict: "Bold",
+        narrative: "Turning east with Europe secured, panzer spearheads drive deep into Soviet territory.",
+        mapSummary: "On the map: Soviet Union falls to Germany.",
+        effect: { army: -12, industry: +12, morale: +6 },
+        risk: 5,
+        steps: [
+          { banner: "Soviet Union → Germany · 1/1", focus: { x: -840, y: -165, k: 2.05 }, arrow: ["poland", "ussr"], conquer: ["ussr"] }
+        ]
+      },
+      {
+        label: "Demand US ceasefire",
+        score: 3, verdict: "Steady",
+        narrative: "Washington declares itself the Arsenal of Democracy and refuses all armistice proposals.",
+        mapSummary: "On the map: United States enters full wartime mobilization.",
+        effect: { morale: -2, industry: +4 },
+        risk: 2,
+        steps: [
+          { banner: "USA Rejects Ceasefire · 1/1", focus: { x: -90, y: -120, k: 1.75 }, declareWar: ["usa"] }
+        ]
+      }
+    ]
+  },
+  {
+    choices: [
+      {
+        label: "Build a nuclear reactor",
+        score: 3, verdict: "Fair",
+        narrative: "You gather the world's leading physicists in a secret facility to harness the power of the atom. In the East, the Soviet Union breaks the non-aggression pact, launching a massive invasion across the entire frontier while the United States officially joins the USSR in a Grand Alliance!",
+        mapSummary: "On the map: You are now at war with USSR; Red Army crosses the border.",
+        effect: { industry: -5, morale: +3 },
+        risk: 4,
+        steps: [
+          { banner: "You are now at war with USSR · 1/2", focus: { x: 0, y: 0, k: 0.9 }, declareWar: ["ussr", "usa"] },
+          { banner: "Red Army crosses the border · 2/2", focus: { x: -640, y: -180, k: 1.85 }, arrow: ["ussr", "poland"] }
+        ]
+      },
+      {
+        label: "Launch surprise strike on USSR",
+        score: 5, verdict: "Decisive",
+        narrative: "Striking first before the Red Army completes its buildup, German armored groups encircle Soviet armies along the frontier.",
+        mapSummary: "On the map: Soviet western frontier overrun.",
+        effect: { army: -10, industry: +10, morale: +6 },
+        risk: 5,
+        steps: [
+          { banner: "Operation Barbarossa Begins · 1/1", focus: { x: -840, y: -165, k: 2.05 }, arrow: ["poland", "ussr"], conquer: ["ussr"] }
+        ]
+      },
+      {
+        label: "Fortify the new empire",
+        score: 4, verdict: "Strong",
+        narrative: "Massive defensive lines and coastal fortresses are constructed from the Atlantic Wall to the borders of India (+6 Army, +4 Industry).",
+        mapSummary: "On the map: Imperial fortifications completed.",
+        effect: { army: +6, industry: +4 },
+        risk: 1,
+        steps: [
+          { banner: "Empire Fortifications Completed · 1/1", focus: { x: -495, y: -165, k: 2.15 } }
         ]
       }
     ]
@@ -708,38 +1015,41 @@ const SCENARIOS = [
 
 const AI_COUNTERATTACKS = [
   {
-    title: "RAF Night Bombing Raid",
-    text: "British bombers strike Ruhr industrial centers overnight (-4 Industry, -2 Morale).",
+    title: "Allied Strategic Bombing",
+    text: "Long-range bombers strike industrial centers overnight (-4 Industry, -2 Morale).",
     effect: { industry: -4, morale: -2 }
   },
   {
-    title: "Allied Commando & Naval Strike",
-    text: "Allied warships raid coastal garrisons (-4 Army, -3 Morale).",
-    effect: { army: -4, morale: -3 },
-    canLiberate: true
-  },
-  {
-    title: "Resistance Sabotage",
-    text: "Partisan fighters blow up rail bridges across occupied territory (-3 Industry).",
+    title: "Resistance & Partisan Uprising",
+    text: "Partisan cells sabotage rail bridges across occupied territory (-3 Industry).",
     effect: { industry: -3 }
   }
 ];
 
-// ===== CAMERA PAN & ZOOM (ZERO DEPENDENCIES) =====
-function applyCamera() {
+// ===== CAMERA REGION PRESETS & TOUCH PAN/ZOOM =====
+function applyCamera(instant = false) {
   const g = document.getElementById("camera-group");
-  if (g) g.setAttribute("transform", `translate(${cam.x}, ${cam.y}) scale(${cam.k})`);
+  if (!g) return;
+  if (instant) g.classList.add("dragging");
+  else g.classList.remove("dragging");
+  g.setAttribute("transform", `translate(${cam.x}, ${cam.y}) scale(${cam.k})`);
 }
 
-function resetCamera() {
-  cam = { x: 0, y: 0, k: 1 };
-  applyCamera();
+function focusRegion(mode) {
+  if (mode === "world") {
+    cam = { x: 0, y: 0, k: 0.9 };
+  } else {
+    cam = { x: -495, y: -155, k: 2.15 };
+  }
+  applyCamera(false);
 }
 
 function initTouchPanZoom() {
   const svg = document.getElementById("world-svg");
   let dragging = false;
   let lastX = 0, lastY = 0;
+  let initialPinchDist = null;
+  let initialScale = 1;
 
   svg.addEventListener("pointerdown", e => {
     if (e.target.classList.contains("land")) return;
@@ -750,433 +1060,23 @@ function initTouchPanZoom() {
 
   window.addEventListener("pointermove", e => {
     if (!dragging) return;
-    cam.x += (e.clientX - lastX);
-    cam.y += (e.clientY - lastY);
+    cam.x += (e.clientX - lastX) * 1.55;
+    cam.y += (e.clientY - lastY) * 1.55;
     lastX = e.clientX;
     lastY = e.clientY;
-    applyCamera();
+    applyCamera(true);
   });
 
-  window.addEventListener("pointerup", () => { dragging = false; });
-}
-
-// ===== RENDER VECTOR MAP =====
-function renderMap(casualtyBadge = null) {
-  const landLayer = document.getElementById("land-layer");
-  const badgeLayer = document.getElementById("badge-layer");
-  let landHtml = "";
-  let badgeHtml = "";
-
-  Object.entries(NATIONS).forEach(([id, n]) => {
-    const isOwned = state.owned.includes(id);
-    const isWar = state.atWar.includes(id);
-    const isAlly = state.allies.includes(id);
-
-    let cls = "land";
-    if (isOwned) cls += " axis-border";
-    else if (isWar) cls += " war-border";
-    else if (isAlly) cls += " ally-border";
-    if (selectedId === id) cls += " selected-border";
-
-    const fill = isOwned ? "#b33939" : n.color;
-    landHtml += `<path id="land-${id}" class="${cls}" d="${n.path}" fill="${fill}" onclick="selectNation('${id}', event)"></path>`;
-
-    // Country Name Label
-    badgeHtml += `<text x="${n.x}" y="${n.y + 18}" text-anchor="middle" font-family="Georgia, serif" font-size="${id === 'germany' ? 11 : 9.5}" font-weight="bold" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke" pointer-events="none">${n.name}</text>`;
-
-    // Strength Circle Badge
-    if (!isOwned || id === "germany") {
-      const val = id === "germany" ? state.army : n.str;
-      const strokeCol = isWar ? "#ff4757" : isAlly ? "#2ed573" : "#d4af37";
-      badgeHtml += `
-        <g transform="translate(${n.x}, ${n.y})" pointer-events="none">
-          <circle r="11" fill="#18181e" stroke="${strokeCol}" stroke-width="1.8"></circle>
-          <text y="3.5" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="bold" fill="#fff">${val}</text>
-      `;
-      if (id === "germany") {
-        badgeHtml += `<circle cx="10" cy="-9" r="5" fill="#b89428"></circle>`;
-      } else if (isWar) {
-        badgeHtml += `<circle cx="10" cy="-9" r="5.5" fill="#c0392b"></circle><text x="10" y="-6.5" text-anchor="middle" font-size="7" fill="#fff">⚔</text>`;
-      } else if (isAlly) {
-        badgeHtml += `<circle cx="10" cy="-9" r="5" fill="#27ae60"></circle>`;
-      }
-
-      if (casualtyBadge && casualtyBadge.id === id) {
-        badgeHtml += `<text x="22" y="-5" font-family="-apple-system, sans-serif" font-size="12" font-weight="bold" fill="#ff6b6b" stroke="#000" stroke-width="2" paint-order="stroke">${casualtyBadge.val}</text>`;
-      }
-      badgeHtml += `</g>`;
-    }
+  window.addEventListener("pointerup", () => {
+    dragging = false;
+    document.getElementById("camera-group")?.classList.remove("dragging");
   });
 
-  landLayer.innerHTML = landHtml;
-  badgeLayer.innerHTML = badgeHtml;
-}
-
-document.getElementById("world-svg").addEventListener("click", e => {
-  if (!e.target.classList.contains("land")) closeNationPill();
-});
-
-// ===== COUNTRY FLOATING PILL (Attack / Ally / Trade) =====
-function selectNation(id, event) {
-  if (event) event.stopPropagation();
-  selectedId = id;
-  const n = NATIONS[id];
-  const pill = document.getElementById("country-pill");
-  const dot = document.getElementById("pill-dot");
-  const label = document.getElementById("pill-label");
-  const btns = document.getElementById("pill-btns");
-
-  const isOwned = state.owned.includes(id);
-  const isWar = state.atWar.includes(id);
-  const isAlly = state.allies.includes(id);
-
-  pill.style.display = "flex";
-  dot.style.background = isOwned ? "#d4af37" : isWar ? "#ff4757" : isAlly ? "#2ed573" : "#95a5a6";
-  label.textContent = isOwned
-    ? `${n.label} · Axis Controlled`
-    : `${n.label} · Strength ${n.str}`;
-
-  if (isOwned) {
-    btns.innerHTML = `<button class="pill-btn" onclick="closeNationPill()">Close</button>`;
-  } else {
-    btns.innerHTML = `
-      <button class="pill-btn" onclick="handleMapAction('attack', '${id}')">Attack</button>
-      <button class="pill-btn" onclick="handleMapAction('ally', '${id}')">Ally</button>
-      <button class="pill-btn" onclick="handleMapAction('trade', '${id}')">Trade</button>
-    `;
-  }
-  renderMap();
-}
-
-function closeNationPill() {
-  selectedId = null;
-  document.getElementById("country-pill").style.display = "none";
-  renderMap();
-}
-
-function canReach(targetId) {
-  if (state.owned.includes(targetId)) return false;
-  const borders = NATIONS[targetId]?.borders || [];
-  return borders.some(b => state.owned.includes(b) || state.allies.includes(b));
-}
-
-function handleMapAction(action, id) {
-  const n = NATIONS[id];
-  closeNationPill();
-
-  if (action === "attack") {
-    if (!canReach(id)) {
-      runTurnFlow(`Invade ${n.label}`, 1, "Blocked", `Your divisions have no land or sea corridor to ${n.label} yet. Secure a neighboring country first.`, [{ banner: `${n.label} Out of Reach` }], null, 1);
-      return;
-    }
-    const cost = Math.max(2, Math.round(n.str / 8));
-    const win = state.army >= n.str - 5;
-    if (win) {
-      runTurnFlow(
-        `Invade ${n.label}`, 4, "Strong",
-        `German panzer and infantry spearheads breach ${n.label}'s frontier defenses, capturing the capital and integrating local industry into the Reich.`,
-        [{ banner: `${n.label} → Germany · 1/1`, arrow: ["germany", id], casualty: { id: "germany", val: `-${cost}` }, conquer: [id] }],
-        { army: -cost, industry: +5, morale: +4 },
-        3
-      );
-    } else {
-      runTurnFlow(
-        `Invade ${n.label}`, 2, "Repulsed",
-        `${n.label}'s entrenched forces (Strength ${n.str}) halt your offensive along the border, inflicting heavy losses.`,
-        [{ banner: `Assault on ${n.label} Repulsed · 1/1`, arrow: ["germany", id], declareWar: [id] }],
-        { army: -(cost + 3), morale: -4 },
-        4
-      );
-    }
-  } else if (action === "ally") {
-    if (state.atWar.includes(id)) {
-      runTurnFlow(`Propose alliance to ${n.label}`, 2, "Rejected", `${n.label} is actively at war with Germany and refuses all diplomatic envoys.`, [{ banner: `${n.label} Rejects Pact` }], null, 1);
-    } else {
-      runTurnFlow(`Form alliance with ${n.label}`, 4, "Strong", `${n.label} signs a military cooperation pact with Berlin, securing your flank and strengthening Axis influence.`, [{ banner: `${n.label} Joins Axis Pact`, makeAlly: [id] }], { morale: +3, industry: +3 }, 1);
-    }
-  } else if (action === "trade") {
-    if (state.atWar.includes(id)) {
-      runTurnFlow(`Trade offer to ${n.label}`, 1, "Embargoed", `Active hostilities and naval blockades prevent commerce with ${n.label}.`, [{ banner: `Embargo Active · ${n.label}` }], null, 1);
-    } else {
-      runTurnFlow(`Expand trade with ${n.label}`, 4, "Productive", `Commercial convoys from ${n.label} deliver vital raw materials to German factories (+5 Industry).`, [{ banner: `Trade Agreement · ${n.label}` }], { industry: +5 }, 1);
-    }
-  }
-}
-
-// ===== MULTI-STEP CUTSCENE + GAME MASTER TURN FLOW =====
-function clamp(v) { return Math.max(0, Math.min(100, v)); }
-
-function applyEffect(eff) {
-  if (!eff) return;
-  if (eff.army) state.army = clamp(state.army + eff.army);
-  if (eff.industry) state.industry = clamp(state.industry + eff.industry);
-  if (eff.morale) state.morale = clamp(state.morale + eff.morale);
-  NATIONS.germany.str = state.army;
-
-  if (state.army >= 86 && state.industry >= 70) state.rank = "1st";
-  else if (state.army < 50 || state.morale < 45) state.rank = "3rd";
-  else state.rank = "2nd";
-}
-
-function drawCurvedArrow(fromId, toId) {
-  const arrowLayer = document.getElementById("arrow-layer");
-  arrowLayer.innerHTML = "";
-  if (!fromId || !toId || !NATIONS[fromId] || !NATIONS[toId]) return;
-
-  const a = NATIONS[fromId], b = NATIONS[toId];
-  const mx = (a.x + b.x) / 2;
-  const my = (a.y + b.y) / 2 - 22;
-
-  arrowLayer.innerHTML = `<path d="M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}" fill="none" stroke="#d63031" stroke-width="3.5" marker-end="url(#red-arrow)"></path>`;
-}
-
-function applyStepState(step) {
-  if (step.conquer) {
-    step.conquer.forEach(id => {
-      if (!state.owned.includes(id)) state.owned.push(id);
-      state.atWar = state.atWar.filter(w => w !== id);
-      state.allies = state.allies.filter(a => a !== id);
-    });
-  }
-  if (step.declareWar) {
-    step.declareWar.forEach(id => {
-      if (!state.owned.includes(id) && !state.atWar.includes(id)) state.atWar.push(id);
-    });
-  }
-  if (step.makeAlly) {
-    step.makeAlly.forEach(id => {
-      if (!state.owned.includes(id) && !state.allies.includes(id)) state.allies.push(id);
-    });
-  }
-  if (step.focus) {
-    cam = { x: step.focus.x, y: step.focus.y, k: step.focus.k };
-    applyCamera();
-  }
-  if (step.arrow) drawCurvedArrow(step.arrow[0], step.arrow[1]);
-  else document.getElementById("arrow-layer").innerHTML = "";
-
-  const banner = document.getElementById("cutscene-banner");
-  banner.textContent = step.banner;
-  banner.style.display = "flex";
-
-  renderMap(step.casualty || null);
-}
-
-function skipCutscene() {
-  if (cutsceneTimer) {
-    clearTimeout(cutsceneTimer);
-    cutsceneTimer = null;
-  }
-  if (activeCutsceneFinish) {
-    const fn = activeCutsceneFinish;
-    activeCutsceneFinish = null;
-    fn();
-  }
-}
-
-function runTurnFlow(playerLabel, score, verdict, narrative, steps, effect, risk, isStory = false) {
-  closeNationPill();
-  const feed = document.getElementById("feed");
-
-  const thinkingId = `think-${Date.now()}`;
-  feed.insertAdjacentHTML("beforeend", `
-    <div class="player-msg">${playerLabel}</div>
-    <div id="${thinkingId}" class="thinking">
-      <span class="dots"><span></span><span></span><span></span></span>
-      The Game Master considers...
-    </div>
-  `);
-  feed.scrollTop = feed.scrollHeight;
-
-  document.getElementById("map-controls").style.display = "none";
-  document.getElementById("skip-btn").style.display = "block";
-
-  let stepIdx = 0;
-
-  const finishTurn = () => {
-    while (stepIdx < steps.length) {
-      applyStepState(steps[stepIdx]);
-      stepIdx++;
-    }
-
-    document.getElementById("skip-btn").style.display = "none";
-    document.getElementById("map-controls").style.display = "flex";
-    document.getElementById("arrow-layer").innerHTML = "";
-
-    state.monthIdx++;
-    if (isStory) state.turn++;
-    applyEffect(effect);
-
-    let counterHtml = "";
-    let chance = 0.25 + risk * 0.08 + (state.owned.length - 1) * 0.04;
-    if (state.army < 65) chance += 0.15;
-    if (Math.random() < chance) {
-      const strike = AI_COUNTERATTACKS[Math.floor(Math.random() * AI_COUNTERATTACKS.length)];
-      applyEffect(strike.effect);
-      let libMsg = "";
-      if (strike.canLiberate && state.army < 55 && state.owned.length > 1) {
-        const freed = state.owned.pop();
-        state.atWar.push(freed);
-        libMsg = ` ${NATIONS[freed].label} has been liberated!`;
-      }
-      counterHtml = `<div class="ai-strike"><strong>AI Counterattack (${strike.title}):</strong> ${strike.text}${libMsg}</div>`;
-    }
-
-    const thinkEl = document.getElementById(thinkingId);
-    if (thinkEl) thinkEl.remove();
-
-    const dateStr = MONTHS[state.monthIdx] || `Month ${state.monthIdx + 1}`;
-    const stars = "★".repeat(score) + "☆".repeat(5 - score);
-
-    feed.insertAdjacentHTML("beforeend", `
-      <div class="gm-block">
-        <div class="gm-date">${dateStr}</div>
-        <div class="gm-score">Goal Score: ${stars} ${verdict}</div>
-        <div>${narrative}</div>
-      </div>
-      ${counterHtml}
-    `);
-    feed.scrollTop = feed.scrollHeight;
-
-    renderMap();
-    renderDock();
-  };
-
-  activeCutsceneFinish = finishTurn;
-
-  function playNextStep() {
-    if (stepIdx < steps.length) {
-      applyStepState(steps[stepIdx]);
-      stepIdx++;
-      cutsceneTimer = setTimeout(playNextStep, 1200);
-    } else {
-      activeCutsceneFinish = null;
-      finishTurn();
-    }
-  }
-
-  playNextStep();
-}
-
-// ===== FREE-TEXT "DESCRIBE YOUR ACTION..." =====
-function submitCustomOrder(e) {
-  e.preventDefault();
-  const input = document.getElementById("custom-input");
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = "";
-
-  const lower = text.toLowerCase();
-  const matchedId = Object.keys(NATIONS).find(k => k !== "germany" && lower.includes(k));
-
-  if (matchedId) {
-    if (lower.includes("ally") || lower.includes("pact")) return handleMapAction("ally", matchedId);
-    if (lower.includes("trade")) return handleMapAction("trade", matchedId);
-    return handleMapAction("attack", matchedId);
-  }
-
-  if (lower.includes("tank") || lower.includes("army") || lower.includes("recruit") || lower.includes("mobilize")) {
-    runTurnFlow(text, 4, "Strong", "Armament factories prioritize armored vehicles and fresh infantry divisions, expanding frontline readiness (+5 Army, -2 Industry).", [{ banner: "Divisions Mobilized · 1/1" }], { army: +5, industry: -2 }, 1);
-  } else if (lower.includes("industry") || lower.includes("factory") || lower.includes("fortify")) {
-    runTurnFlow(text, 4, "Strong", "Synthetic fuel plants and war factories expand output across Central Europe (+5 Industry).", [{ banner: "War Production Expanded · 1/1" }], { industry: +5, morale: +1 }, 1);
-  } else {
-    runTurnFlow(text, 3, "Executed", `High Command relays your directive: "${text}". Field commanders adjust logistics and prepare for the next phase of the campaign.`, [{ banner: "Directive Issued · 1/1" }], { morale: +2, industry: +2 }, 1);
-  }
-}
-
-// ===== BOTTOM DOCK RENDERING =====
-function renderDock() {
-  document.getElementById("stat-rank").textContent = state.rank;
-  document.getElementById("stat-army").textContent = `${state.army}/100`;
-  document.getElementById("stat-industry").textContent = `${state.industry}/100`;
-  document.getElementById("stat-morale").textContent = `${state.morale}/100`;
-
-  const list = document.getElementById("choices-list");
-  list.innerHTML = "";
-
-  if (state.army <= 0 || state.morale <= 0) {
-    list.innerHTML = `<button class="choice-card" onclick="resetGame()">High Command has collapsed — Tap to restart 1939</button>`;
-    return;
-  }
-
-  const scenario = SCENARIOS[state.turn];
-  if (scenario) {
-    scenario.choices.forEach(c => {
-      const btn = document.createElement("button");
-      btn.className = "choice-card";
-      btn.textContent = c.label;
-      btn.onclick = () => runTurnFlow(c.label, c.score, c.verdict, c.narrative, c.steps, c.effect, c.risk, true);
-      list.appendChild(btn);
-    });
-  } else {
-    const sandbox = [
-      {
-        label: "Invade Soviet Union (Operation Barbarossa)",
-        score: 5, verdict: "Bold",
-        narrative: "Three massive army groups cross the eastern frontier at dawn, catching Red Army border formations off guard across a thousand-mile front.",
-        effect: { army: -12, industry: +14, morale: +8 }, risk: 5,
-        steps: [{ banner: "Soviet Union → Germany · 1/1", arrow: ["poland", "ussr"], conquer: ["ussr"] }]
-      },
-      {
-        label: "Mobilize reserve Panzer divisions",
-        score: 4, verdict: "Strong",
-        narrative: "Fresh armored formations roll off assembly lines and reinforce frontline army groups (+5 Army, -2 Industry).",
-        effect: { army: +5, industry: -2 }, risk: 1,
-        steps: [{ banner: "Panzer Reserves Mobilized · 1/1" }]
-      },
-      {
-        label: "Expand war production across occupied Europe",
-        score: 4, verdict: "Strong",
-        narrative: "Captured workshops and synthetic fuel refineries boost total Axis industrial capacity (+6 Industry).",
-        effect: { industry: +6 }, risk: 1,
-        steps: [{ banner: "Industrial Output Surges · 1/1" }]
-      }
-    ];
-    sandbox.forEach(c => {
-      const btn = document.createElement("button");
-      btn.className = "choice-card";
-      btn.textContent = c.label;
-      btn.onclick = () => runTurnFlow(c.label, c.score, c.verdict, c.narrative, c.steps, c.effect, c.risk, false);
-      list.appendChild(btn);
-    });
-  }
-}
-
-function toggleDock() {
-  const dock = document.getElementById("dock");
-  const btn = document.getElementById("dock-toggle");
-  dock.classList.toggle("collapsed");
-  btn.textContent = dock.classList.contains("collapsed") ? "⌃" : "⌄";
-}
-
-// ===== SAVE / LOAD / RESET =====
-function saveGame() {
-  localStorage.setItem("ww2_commander_offline_v1", JSON.stringify(state));
-  const banner = document.getElementById("cutscene-banner");
-  banner.textContent = "Campaign Saved";
-  banner.style.display = "flex";
-}
-
-function loadGame() {
-  const raw = localStorage.getItem("ww2_commander_offline_v1");
-  if (!raw) return;
-  state = JSON.parse(raw);
-  renderMap();
-  renderDock();
-  const banner = document.getElementById("cutscene-banner");
-  banner.textContent = "Campaign Loaded";
-  banner.style.display = "flex";
-}
-
-function resetGame() {
-  localStorage.removeItem("ww2_commander_offline_v1");
-  location.reload();
-}
-
-// Boot Immediately
-initTouchPanZoom();
-renderMap();
-renderDock();
-</script>
-</body>
-</html>
+  svg.addEventListener("touchstart", e => {
+    if (e.touches.length === 2) {
+      dragging = false;
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      initialPinchDist = Math.hypot(dx, dy);
+      initialScale = cam.k;
+    
